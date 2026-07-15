@@ -1,0 +1,4501 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 42天國中生英語直覺記憶魔法副本 🚀</title>
+  
+  <!-- Google Fonts: Outfit & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. JUNIOR GAMIFIED DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      /* 莫蘭迪青春療癒色系 - 兼顧護眼與活力 */
+      --bg-app: #f0f4f8;       /* 柔和粉藍灰 */
+      --bg-card: #fafaf7;      /* 溫暖象牙白 */
+      --border-color: #d2dee9; /* 柔灰藍邊框 */
+      
+      --text-main: #2b3d52;    /* 莫蘭迪深藍灰 */
+      --text-muted: #5e738c;   /* 森林灰藍 */
+      --text-light: #90a4ae;
+      
+      --primary: #4b7a96;      /* 莫蘭迪石青藍 (代表主線任務) */
+      --primary-hover: #375b71;
+      --primary-light: #e3eff5;
+      
+      --accent: #d19e59;       /* 莫蘭迪暖橘金 (代表魔法寶箱/記憶法) */
+      --accent-light: #f6efe2;
+      
+      --success: #5c9170;      /* 莫蘭迪森林綠 (代表通關) */
+      --success-light: #edf5f0;
+      
+      --error: #c96b66;        /* 莫蘭迪草莓紅 (代表挑戰失敗/錯題) */
+      --error-light: #fbf0ef;
+      
+      --shadow-sm: 0 2px 4px rgba(75,122,150,0.06);
+      --shadow-md: 0 6px 12px rgba(75,122,150,0.08);
+      --shadow-lg: 0 12px 24px rgba(75,122,150,0.12);
+      
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    [data-theme="dark"] {
+      /* 暗色莫蘭迪魔法森林 */
+      --bg-app: #121820;
+      --bg-card: #1b2430;
+      --border-color: #2a3545;
+      
+      --text-main: #e2eaf2;
+      --text-muted: #a0b2c6;
+      --text-light: #62778f;
+      
+      --primary: #769cb6;
+      --primary-hover: #91b5cd;
+      --primary-light: #222d3d;
+      
+      --accent: #cca466;
+      --accent-light: #352b1b;
+      
+      --success: #75a788;
+      --success-light: #1f3025;
+      
+      --error: #d98883;
+      --error-light: #3e2221;
+      
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
+      --shadow-md: 0 6px 12px rgba(0,0,0,0.3);
+      --shadow-lg: 0 12px 24px rgba(0,0,0,0.4);
+    }
+    
+    /* ==========================================================================
+       2. BASE STYLING
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: var(--transition);
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      outline: none;
+    }
+    
+    /* ==========================================================================
+       3. APPMAP LAYOUT
+       ========================================================================== */
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 28px;
+      background-color: var(--bg-card);
+      border-bottom: 2px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .logo-icon {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(75,122,150,0.3);
+    }
+    
+    .logo-text h1 {
+      font-size: 20px;
+      color: var(--text-main);
+    }
+    
+    .logo-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .badge-level {
+      background-color: var(--accent-light);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 13px;
+      border: 1px solid var(--accent);
+    }
+    
+    .theme-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: var(--transition);
+    }
+    
+    .theme-toggle-btn:hover {
+      transform: scale(1.08) rotate(15deg);
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .main-wrapper {
+      display: flex;
+      flex: 1;
+      position: relative;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 340px;
+      background-color: var(--bg-card);
+      border-right: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 78px);
+      position: sticky;
+      top: 78px;
+      transition: var(--transition);
+    }
+    
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 2px solid var(--border-color);
+    }
+    
+    .sidebar-header h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .progress-bar-container {
+      background-color: var(--border-color);
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      height: 100%;
+      width: 0%;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .progress-stats {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+    }
+    
+    .day-list {
+      overflow-y: auto;
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .day-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      transition: var(--transition);
+      text-align: left;
+      gap: 14px;
+      background-color: transparent;
+    }
+    
+    .day-item:hover {
+      background-color: var(--primary-light);
+      border-color: var(--border-color);
+    }
+    
+    .day-item.active {
+      background-color: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .day-status-indicator {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: var(--transition);
+      background-color: var(--bg-card);
+    }
+    
+    .day-item.completed .day-status-indicator {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+    
+    .day-item.in-progress .day-status-indicator {
+      border-color: var(--accent);
+      background-color: var(--accent-light);
+      color: var(--accent);
+    }
+    
+    .day-item-text {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .day-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    
+    .day-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    /* Workspace */
+    .workspace {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+      height: calc(100vh - 78px);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    
+    .workspace-header-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+      gap: 20px;
+    }
+    
+    .day-info-main h2 {
+      font-size: 26px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    
+    .day-info-main p {
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    
+    .status-actions-area {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .action-btn {
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .action-btn-primary {
+      background-color: var(--success);
+      color: white;
+    }
+    
+    .action-btn-primary:hover {
+      background-color: #4a775c;
+      transform: translateY(-2px);
+    }
+    
+    .action-btn-secondary {
+      background-color: var(--bg-app);
+      border: 2px solid var(--border-color);
+      color: var(--text-muted);
+    }
+    
+    .action-btn-secondary:hover {
+      border-color: var(--text-light);
+      color: var(--text-main);
+    }
+    
+    .tab-container {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      flex: none;
+      transition: var(--transition);
+      margin-bottom: 40px;
+    }
+    
+    .tab-header {
+      display: flex;
+      background-color: var(--bg-app);
+      border-bottom: 2px solid var(--border-color);
+      padding: 8px 16px 0;
+      gap: 6px;
+    }
+    
+    .tab-btn {
+      padding: 14px 26px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-muted);
+      border-bottom: 4px solid transparent;
+      transition: var(--transition);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+    
+    .tab-btn:hover {
+      color: var(--text-main);
+      background-color: rgba(255,255,255,0.3);
+    }
+    
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background-color: var(--bg-card);
+    }
+    
+    .tab-content {
+      padding: 32px;
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    
+    /* ==========================================================================
+       4. TAB DETAILS
+       ========================================================================== */
+    
+    /* Study Tab */
+    .study-title {
+      font-size: 19px;
+      margin-bottom: 20px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .study-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    
+    .study-card {
+      background-color: var(--bg-app);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: var(--transition);
+    }
+    
+    .checkbox-container {
+      margin-top: 2px;
+    }
+    
+    .custom-checkbox {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--text-light);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background-color: var(--bg-card);
+    }
+    
+    .custom-checkbox.checked {
+      background-color: var(--success);
+      border-color: var(--success);
+    }
+    
+    .custom-checkbox.checked::after {
+      content: '✓';
+      color: white;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    
+    .study-card-body h4 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+    
+    .study-card-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .mnemonic-box {
+      margin-top: 14px;
+      background-color: var(--accent-light);
+      border-left: 5px solid var(--accent);
+      padding: 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    
+    .mnemonic-box h5 {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .mnemonic-box p {
+      font-size: 15px;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+    
+    /* Vocabulary Card Section */
+    .vocab-section-card {
+      margin-top: 24px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    
+    .vocab-card {
+      background-color: var(--bg-app);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      perspective: 1000px;
+      height: 250px;
+      transition: var(--transition);
+    }
+    
+    .vocab-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+    
+    .vocab-card.memorized {
+      border-color: var(--success);
+      background-color: var(--success-light);
+    }
+    
+    .vocab-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    
+    .vocab-card.flipped .vocab-inner {
+      transform: rotateY(180deg);
+    }
+    
+    .vocab-front, .vocab-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4px;
+    }
+    
+    .vocab-source-tag {
+      font-size: 9px;
+      color: var(--text-muted);
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.25);
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    
+    .vocab-example {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin: 6px 0 8px;
+      line-height: 1.6;
+      border-top: 1px dashed var(--border-color);
+      padding-top: 6px;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .vocab-example .ex-zh {
+      font-style: normal;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    
+    .vocab-front h4 {
+      font-size: 18px;
+      color: var(--text-main);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    
+    .vocab-front p {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+    
+    .vocab-back {
+      transform: rotateY(180deg);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+    
+    .vocab-back h4 {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .vocab-back p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+    
+    /* Ebook reading card */
+    .lesson-content-card {
+      background-color: #faf7f0; /* Morandi Warm Reading Color */
+      color: #334155;
+      border: 2px solid #e8e2d5;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-top: 24px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+      border-left: 6px solid var(--primary);
+    }
+    
+    [data-theme="dark"] .lesson-content-card {
+      background-color: #242d38;
+      color: #cbd5e1;
+      border-color: #334155;
+      border-left-color: var(--primary);
+    }
+
+    .lesson-source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--primary-light);
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(75, 122, 150, 0.15);
+    }
+    
+    .lesson-content-card h3 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid rgba(0,0,0,0.06);
+      padding-bottom: 8px;
+      color: var(--primary);
+    }
+    
+    [data-theme="dark"] .lesson-content-card h3 {
+      border-bottom-color: rgba(255,255,255,0.08);
+      color: var(--text-main);
+    }
+    
+    .lesson-content-card p {
+      font-size: 15px;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    
+    .lesson-content-card ul {
+      margin-left: 24px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    
+    .lesson-content-card li {
+      margin-bottom: 8px;
+    }
+    
+    .lesson-content-card code {
+      font-family: Consolas, Monaco, monospace;
+      background-color: rgba(0,0,0,0.05);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #b45309;
+    }
+    
+    [data-theme="dark"] .lesson-content-card code {
+      background-color: rgba(255,255,255,0.08);
+      color: #fbbf24;
+    }
+    
+    /* Highlight block */
+    .magic-tip-block {
+      background-color: var(--primary-light);
+      border: 1px dashed var(--primary);
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    
+    /* Spaced Review */
+    .review-welcome {
+      margin-bottom: 24px;
+    }
+    
+    .review-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    
+    .flashcard-area {
+      display: flex;
+      justify-content: center;
+      perspective: 1000px;
+      margin: 36px 0;
+    }
+    
+    .flashcard {
+      width: 100%;
+      max-width: 520px;
+      height: 300px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+    
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-color);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .card-front {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+    }
+    
+    .card-back {
+      background-color: var(--primary-light);
+      color: var(--text-main);
+      transform: rotateY(180deg);
+      border-color: var(--primary);
+    }
+    
+    .card-badge {
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .badge-front {
+      background-color: var(--accent-light);
+      color: var(--accent);
+    }
+    
+    .badge-back {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .card-main-content {
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    
+    .card-main-content h3 {
+      font-size: 22px;
+      line-height: 1.4;
+    }
+    
+    .card-main-content p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .card-click-hint {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    
+    .review-action-panel {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 24px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+      pointer-events: none;
+    }
+    
+    .review-action-panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    
+    .review-choice-btn {
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 15px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .btn-fail {
+      background-color: var(--error);
+    }
+    .btn-fail:hover {
+      background-color: #b25853;
+      transform: translateY(-2px);
+    }
+    
+    .btn-pass {
+      background-color: var(--success);
+    }
+    .btn-pass:hover {
+      background-color: #4b775c;
+      transform: translateY(-2px);
+    }
+    
+    /* Quiz Tab */
+    .quiz-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    
+    .quiz-question-card {
+      background-color: var(--bg-app);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    
+    .quiz-question-number {
+      font-size: 15px;
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .quiz-question-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    
+    .quiz-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    
+    .quiz-option-item {
+      padding: 16px 20px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .quiz-option-item:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      transform: translateX(4px);
+    }
+    
+    .quiz-option-item.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+    
+    .quiz-option-item.correct {
+      border-color: var(--success);
+      background-color: var(--success-light);
+      color: var(--success);
+    }
+    
+    .quiz-option-item.wrong {
+      border-color: var(--error);
+      background-color: var(--error-light);
+      color: var(--error);
+    }
+    
+    .quiz-feedback-box {
+      display: none;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      margin-top: 14px;
+      animation: fadeIn 0.4s ease;
+      line-height: 1.6;
+    }
+    
+    .quiz-feedback-box.correct {
+      display: block;
+      background-color: var(--success-light);
+      border-left: 6px solid var(--success);
+      color: var(--success);
+    }
+    
+    .quiz-feedback-box.wrong {
+      display: block;
+      background-color: var(--error-light);
+      border-left: 6px solid var(--error);
+      color: var(--error);
+    }
+    
+    .quiz-nav-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    
+    /* ==========================================================================
+       5. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 950px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+      }
+      
+      .main-wrapper {
+        flex-direction: column;
+      }
+      
+      .workspace {
+        padding: 20px;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="logo-area">
+        <div class="logo-icon">⚔️</div>
+        <div class="logo-text">
+          <h1>英語直覺記憶魔法副本 🚀</h1>
+          <p>42天國中會考與直覺內化系統</p>
+        </div>
+      </div>
+      
+      <div class="nav-actions">
+        <div id="userLevelBadge" class="badge-level">LV 1. 冒險新手 👶</div>
+        <button id="themeToggle" class="theme-toggle-btn" title="切換主題">🌓</button>
+      </div>
+    </header>
+    
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Sidebar (Day/Quest list) -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>
+            <span>魔法修煉進度</span>
+            <span id="progressPercent">0%</span>
+          </h2>
+          <div class="progress-bar-container">
+            <div id="progressBarFill" class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-stats">
+            <span id="progressDaysCount">0 / 42 關卡已通關</span>
+            <span id="streakCount">連擊 Streak: 0 天</span>
+          </div>
+        </div>
+        
+        <div id="dayList" class="day-list">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </aside>
+      
+      <!-- Workspace (Main Panel) -->
+      <section class="workspace">
+        
+        <!-- Workspace Header (Current Day Details) -->
+        <div class="workspace-header-card">
+          <div class="day-info-main">
+            <h2 id="currentDayTitle">副本載入中...</h2>
+            <p id="currentDaySubtitle">正在開啟冒險地圖，請稍候</p>
+          </div>
+          <div class="status-actions-area">
+            <button id="toggleDayComplete" class="action-btn action-btn-primary">⚔️ 擊敗今日副本！Level Up!</button>
+          </div>
+        </div>
+        
+        <!-- Interactive Workspace Tabs -->
+        <div class="tab-container">
+          <div class="tab-header">
+            <button class="tab-btn active" data-tab="study">📘 今日主線任務 (Main Quests)</button>
+            <button class="tab-btn" data-tab="review">🔁 記憶傳送陣 (Spaced Review)</button>
+            <button class="tab-btn" data-tab="test">✏️ 關卡 Boss 挑戰 (Quiz)</button>
+          </div>
+          
+          <!-- Study Content Tab -->
+          <div id="studyTab" class="tab-content active">
+            <h3 class="study-title">🔍 今日通關必做</h3>
+            <div id="studyList" class="study-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+            
+            <!-- Vocabulary Card Section -->
+            <div id="vocabSection" class="vocab-section-card" style="display: none;">
+              <h3 class="study-title">🌟 本關魔法單字庫 (Word Spells)</h3>
+              <div id="vocabList" class="vocab-grid">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+            
+            <!-- Expanded Lesson Ebook -->
+            <div class="lesson-content-card">
+              <h3>📖 今日魔法卷軸講義</h3>
+              <div id="lessonSourceText" class="lesson-source-badge"></div>
+              <div id="lessonContentText">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+          </div>
+          
+          <!-- Spaced Review Content Tab -->
+          <div id="reviewTab" class="tab-content">
+            <div class="review-welcome">
+              <h3>記憶卡主動召喚陣 (Active Recall)</h3>
+              <p id="reviewSubtitleText" class="review-subtitle"></p>
+            </div>
+            
+            <div class="flashcard-area">
+              <div id="flashcard" class="flashcard">
+                <!-- Front Side -->
+                <div class="card-face card-front">
+                  <div class="card-badge badge-front">Question / 問題</div>
+                  <div class="card-main-content">
+                    <h3 id="cardQuestionText">複習題載入中...</h3>
+                    <p id="cardContextText"></p>
+                  </div>
+                  <div class="card-click-hint">點擊卡片以施展翻面魔法</div>
+                </div>
+                <!-- Back Side -->
+                <div class="card-face card-back">
+                  <div class="card-badge badge-back">Answer / 答案</div>
+                  <div class="card-main-content">
+                    <h3 id="cardAnswerText">答案載入中...</h3>
+                    <p id="cardMnemonicText"></p>
+                  </div>
+                  <div class="card-click-hint">點擊卡片翻回正面</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Pass/Fail Buttons -->
+            <div id="reviewActionPanel" class="review-action-panel">
+              <button class="review-choice-btn btn-fail" onclick="handleReviewChoice(false)">哎呀，忘記了 (Fail)</button>
+              <button class="review-choice-btn btn-pass" onclick="handleReviewChoice(true)">成功召喚記憶！ (Pass)</button>
+            </div>
+          </div>
+          
+          <!-- Test Content Tab -->
+          <div id="testTab" class="tab-content">
+            <div class="quiz-container">
+              <div class="quiz-question-card">
+                <div id="quizNumber" class="quiz-question-number">Question 1 of 1</div>
+                <div id="quizQuestion" class="quiz-question-text">載入關卡題目中...</div>
+                <div id="quizOptions" class="quiz-options-list">
+                  <!-- Dynamically populated via JS -->
+                </div>
+                <div id="quizFeedback" class="quiz-feedback-box">
+                  <!-- Correct/Wrong message -->
+                </div>
+              </div>
+              <div class="quiz-nav-row">
+                <button id="prevQuizBtn" class="action-btn action-btn-secondary" onclick="changeQuizQuestion(-1)">上一關</button>
+                <button id="nextQuizBtn" class="action-btn action-btn-secondary" onclick="changeQuizQuestion(1)">下一關</button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+      </section>
+      
+    </main>
+    
+  </div>
+
+  <script>
+    const quizzesAndSourcesDB = {
+      "1": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 1-4 & DK《English for Everyone Level 2》Unit 1",
+            "quizzes": [
+                  {
+                        "q": "“Listen! Someone ____ the piano in the music room.” 空格中應該填入哪一個才符合語境？",
+                        "options": [
+                              "plays",
+                              "is playing",
+                              "played"
+                        ],
+                        "correct": 1,
+                        "explanation": "句首的「Listen! (聽！)」代表聲音在當下正在發生，故使用現在進行式「is playing」。"
+                  },
+                  {
+                        "q": "“Water ____ at 100 degrees Celsius.” 描述大自然物理現象，空格應填？",
+                        "options": [
+                              "boils",
+                              "is boiling",
+                              "boil"
+                        ],
+                        "correct": 0,
+                        "explanation": "表達不變的客觀事實與大自然規律時，一律使用現在簡單式。"
+                  },
+                  {
+                        "q": "“I usually ____ to school by bus, but today I ____ walking.” 空格應依序填入？",
+                        "options": [
+                              "go / am",
+                              "am going / go",
+                              "goes / is"
+                        ],
+                        "correct": 0,
+                        "explanation": "平時習慣動作使用現在簡單式 (go)，但「今天（today）」的特殊狀態使用現在進行式 (am walking)。"
+                  }
+            ]
+      },
+      "2": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 115 & DK《English for Everyone Level 2》Unit 16",
+            "quizzes": [
+                  {
+                        "q": "上課鐘響了，老師對小明說： “Your hat is very big. Please ____.” 空格填入何者正確？",
+                        "options": [
+                              "take off it",
+                              "take it off",
+                              "take off them"
+                        ],
+                        "correct": 1,
+                        "explanation": "帽子是單數 (your hat)，代名詞用 it。當動詞片語受詞是代名詞時，必須放在動詞與介系詞中間，即「take it off」。"
+                  },
+                  {
+                        "q": "天氣很冷，媽媽對我說： “It's cold outside. Put ____ your jacket.” 空格應填？",
+                        "options": [
+                              "on",
+                              "off",
+                              "up"
+                        ],
+                        "correct": 0,
+                        "explanation": "穿上衣服的片語是 put on，脫掉則是 put off / take off。"
+                  },
+                  {
+                        "q": "地板上有很多書，請把它們撿起來。 “The books are on the floor. Please ____.”",
+                        "options": [
+                              "pick up them",
+                              "pick them up",
+                              "pick it up"
+                        ],
+                        "correct": 1,
+                        "explanation": "書本是複數，故用代名詞 them，且必須放在片語中間，即「pick them up」。"
+                  }
+            ]
+      },
+      "3": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 82 & 黃亭瑋《英文文法有一套》第一章：主謂一致",
+            "quizzes": [
+                  {
+                        "q": "“A box of apples ____ on the dining table.” 空格中應該填入哪一個？",
+                        "options": [
+                              "is",
+                              "are",
+                              "be"
+                        ],
+                        "correct": 0,
+                        "explanation": "真正的主詞是「A box (一個箱子)」，屬於單數，雖然後面有複數的 apples，但那只是修飾語，所以動詞仍用單數「is」。"
+                  },
+                  {
+                        "q": "“Neither the teacher nor the students ____ in the classroom.” 空格應填？",
+                        "options": [
+                              "is",
+                              "are",
+                              "be"
+                        ],
+                        "correct": 1,
+                        "explanation": "在 Neither A nor B (既非A也非B) 結構中，動詞的單複數要配合最鄰近的主詞 B (the students)，為複數，故用 are。"
+                  },
+                  {
+                        "q": "“Eating fresh vegetables ____ good for your health.” 關於動名詞當主詞，空格應填？",
+                        "options": [
+                              "is",
+                              "are",
+                              "be"
+                        ],
+                        "correct": 0,
+                        "explanation": "動名詞當主詞（Eating...）視為單數，因此動詞要用單數型態 is。"
+                  }
+            ]
+      },
+      "4": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 26-27 & DK《English for Everyone Level 2》Unit 18",
+            "quizzes": [
+                  {
+                        "q": "在上課時，你想禮貌地向外籍英文老師詢問是否可以開窗戶，最得體的說法是？",
+                        "options": [
+                              "Hey, open the window now.",
+                              "Can you open window?",
+                              "Excuse me, may I open the window, please?"
+                        ],
+                        "correct": 2,
+                        "explanation": "對老師或長輩提出請求時，使用「Excuse me... may I... please?」最為客氣得體。"
+                  },
+                  {
+                        "q": "“When my grandfather was young, he ____ run very fast.” 表達過去的能力，應填？",
+                        "options": [
+                              "can",
+                              "could",
+                              "may"
+                        ],
+                        "correct": 1,
+                        "explanation": "could 是 can 的過去式，用來表達過去擁有的能力。"
+                  },
+                  {
+                        "q": "“____ you please pass me the salt?” 在餐桌上禮貌請求同學協助，空格填入？",
+                        "options": [
+                              "Must",
+                              "Could",
+                              "May"
+                        ],
+                        "correct": 1,
+                        "explanation": "Could you please... 常用於禮貌的請求；May I... 則是用於請求允許自己做某事。"
+                  }
+            ]
+      },
+      "5": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 99 & DK《English for Everyone Level 2》Unit 25",
+            "quizzes": [
+                  {
+                        "q": "以下哪一個形容詞排序是最符合英文母語者語感的？",
+                        "options": [
+                              "a red nice small bag",
+                              "a nice red small bag",
+                              "a nice small red bag"
+                        ],
+                        "correct": 2,
+                        "explanation": "照順序：Opinion (nice) > Size (small) > Color (red)，所以 nice small red bag 是唯一正確的。"
+                  },
+                  {
+                        "q": "“Mom bought a ____ dining table yesterday.” 買了漂亮的、大的、木製餐桌，排序為何？",
+                        "options": [
+                              "beautiful large wooden",
+                              "wooden beautiful large",
+                              "large wooden beautiful"
+                        ],
+                        "correct": 0,
+                        "explanation": "形容詞排序公式：主觀意見 (beautiful) > 尺寸大小 (large) > 材料來源 (wooden)，故選第一個選項。"
+                  },
+                  {
+                        "q": "“Look at that ____ puppy! I want to pet it.” 看那隻可愛的、黑色的幼犬，排序為何？",
+                        "options": [
+                              "black cute",
+                              "cute black",
+                              "cute and black"
+                        ],
+                        "correct": 1,
+                        "explanation": "主觀意見 (cute) 放在顏色 (black) 之前，所以是 cute black puppy。"
+                  }
+            ]
+      },
+      "6": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 5 & DK《English for Everyone Level 2》Unit 3",
+            "quizzes": [
+                  {
+                        "q": "短文 “My mother usually drives to work, but today she ____ the subway.” 空格應填？",
+                        "options": [
+                              "takes",
+                              "is taking",
+                              "took"
+                        ],
+                        "correct": 1,
+                        "explanation": "平時常態用簡單式 (usually drives)，但「今日特例 (but today)」是此時正在進行的特例，用進行式「is taking」最貼切。"
+                  },
+                  {
+                        "q": "“What time ____ the science class usually start on Mondays?” 詢問常規時間，空格填？",
+                        "options": [
+                              "does",
+                              "is",
+                              "do"
+                        ],
+                        "correct": 0,
+                        "explanation": "主詞是單數學科 class，且後面 start 是原形動詞，故助動詞用 does。"
+                  },
+                  {
+                        "q": "“Look! The birds ____ a nest in the tree.” 看到正在發生的景象，空格填？",
+                        "options": [
+                              "build",
+                              "are building",
+                              "builds"
+                        ],
+                        "correct": 1,
+                        "explanation": "Look! 提示讀者注意當下正在發生的動作，應用現在進行式 (are building)。"
+                  }
+            ]
+      },
+      "7": {
+            "source": "第一週「現在式與校園日常」綜合防禦性複習 (No New Input)",
+            "quizzes": [
+                  {
+                        "q": "恭喜通關第一週！本週學到的「漢堡片語夾心規則」是說，當受詞是代名詞時，必須放在？",
+                        "options": [
+                              "片語的最前面",
+                              "動詞與介系詞中間",
+                              "片語的最尾端"
+                        ],
+                        "correct": 1,
+                        "explanation": "代名詞（如 it, them）在可分離動詞片語中一定要放在中間，也就是動詞與介系詞中間（例如：put it on）。"
+                  },
+                  {
+                        "q": "“A group of students ____ studying in the library.” 主謂一致判斷，空格填？",
+                        "options": [
+                              "is",
+                              "are",
+                              "be"
+                        ],
+                        "correct": 0,
+                        "explanation": "主詞核心字為單數的「A group (一組/一群)」，因此動詞需用單數 is 配合。"
+                  },
+                  {
+                        "q": "當你想跟老師藉用鉛筆，哪一種情態動詞問法最得體？",
+                        "options": [
+                              "Give me a pencil.",
+                              "Could I borrow a pencil, please?",
+                              "I want a pencil."
+                        ],
+                        "correct": 1,
+                        "explanation": "使用 Could I... please? 最為禮貌且尊重對方。"
+                  }
+            ]
+      },
+      "8": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 5-6 & DK《English for Everyone Level 2》Unit 4",
+            "quizzes": [
+                  {
+                        "q": "“While I ____ dinner, the doorbell suddenly rang.” 括弧中應填入？",
+                        "options": [
+                              "cooked",
+                              "was cooking",
+                              "am cooking"
+                        ],
+                        "correct": 1,
+                        "explanation": "做晚飯是持續中的過去背景動作（當時正在煮），門鈴響是突發事件，所以用過去進行式「was cooking」。"
+                  },
+                  {
+                        "q": "“I ____ my phone while I ____ to the school yesterday.” 過去動作搭配，應填？",
+                        "options": [
+                              "dropped / was walking",
+                              "was dropping / walked",
+                              "drop / walk"
+                        ],
+                        "correct": 0,
+                        "explanation": "走路 (walking) 是持續的背景動作，掉手機 (dropped) 是突發的一瞬間動作，故前者用進行式，後者用簡單式。"
+                  },
+                  {
+                        "q": "“What ____ you ____ at 8:00 last night? I called you but you didn't answer.”",
+                        "options": [
+                              "did / do",
+                              "were / doing",
+                              "had / done"
+                        ],
+                        "correct": 1,
+                        "explanation": "「昨晚八點」是過去的特定時間點，詢問當時正在做的事，用過去進行式 (were doing)。"
+                  }
+            ]
+      },
+      "9": {
+            "source": "Raymond Murphy《English Grammar in Use》Appendix 1 & DK《English for Everyone Level 2》Unit 4",
+            "quizzes": [
+                  {
+                        "q": "動詞 write (寫) 的過去式與過去分詞 (P.P.) 分別是？",
+                        "options": [
+                              "writed / writed",
+                              "wrote / written",
+                              "wrote / wrote"
+                        ],
+                        "correct": 1,
+                        "explanation": "write 是典型的不規則變化，過去式為 wrote，過去分詞為 written。"
+                  },
+                  {
+                        "q": "不規則動詞「游泳 swim」的過去式與過去分詞 (P.P.) 分別是？",
+                        "options": [
+                              "swam / swum",
+                              "swimed / swimed",
+                              "swum / swam"
+                        ],
+                        "correct": 0,
+                        "explanation": "swim 的三態變化是 swim - swam - swum (i-a-u 規律)。"
+                  },
+                  {
+                        "q": "不規則動詞「去 go」的過去式與過去分詞 (P.P.) 分別是？",
+                        "options": [
+                              "go / gone",
+                              "went / gone",
+                              "went / went"
+                        ],
+                        "correct": 1,
+                        "explanation": "go 的三態變化是 go - went - gone，極為高頻且不規則。"
+                  }
+            ]
+      },
+      "10": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 18 & DK《English for Everyone Level 2》Unit 10",
+            "quizzes": [
+                  {
+                        "q": "“I ____ eat candy, but now I care about my teeth.” 填入哪一個最能表達過去的習慣？",
+                        "options": [
+                              "used to",
+                              "am used to",
+                              "use to"
+                        ],
+                        "correct": 0,
+                        "explanation": "used to + 動詞原形 (eat) 代表過去習慣做但現在不做了。use to 是拼寫錯誤，am used to 後面必須接動名詞 (V-ing)。"
+                  },
+                  {
+                        "q": "“We ____ live in a small town, but now we live in Taipei.” 表達過去的狀態，填入？",
+                        "options": [
+                              "use to",
+                              "used to",
+                              "are used to"
+                        ],
+                        "correct": 1,
+                        "explanation": "表達過去常規性的習慣或狀態（但現在已非如此），使用 used to。"
+                  },
+                  {
+                        "q": "“Did you ____ play basketball after school when you were in elementary school?” 疑問句空格填入？",
+                        "options": [
+                              "used to",
+                              "use to",
+                              "used"
+                        ],
+                        "correct": 1,
+                        "explanation": "因為句首已經有助動詞 Did，後面要還原成原形動詞 use to。"
+                  }
+            ]
+      },
+      "11": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 15-16",
+            "quizzes": [
+                  {
+                        "q": "“She couldn't open the door because she ____ her key.” 括弧中應填入？",
+                        "options": [
+                              "lost",
+                              "has lost",
+                              "had lost"
+                        ],
+                        "correct": 2,
+                        "explanation": "打不開門 (couldn't open) 是過去式，而「弄丟鑰匙」是發生在打不開門之前（過去的過去），所以要用過去完成式「had lost」。"
+                  },
+                  {
+                        "q": "“By the time we arrived at the theater, the movie ____ already ____.” 填入何者？",
+                        "options": [
+                              "has / started",
+                              "had / started",
+                              "was / starting"
+                        ],
+                        "correct": 1,
+                        "explanation": "電影開始（started）發生在我們抵達（arrived）之前，即過去的過去，故使用 had started。"
+                  },
+                  {
+                        "q": "“I was very hungry because I ____ lunch.” 因為沒吃午餐所以當時很餓，填入？",
+                        "options": [
+                              "didn't eat",
+                              "hadn't eaten",
+                              "haven't eaten"
+                        ],
+                        "correct": 1,
+                        "explanation": "當時肚子餓 (was) 是過去式，沒吃午餐發生在肚子餓之前，使用過去完成式否定型 hadn't eaten。"
+                  }
+            ]
+      },
+      "12": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 25 & 黃亭瑋《英文文法有一套》章節 5：時間連接詞",
+            "quizzes": [
+                  {
+                        "q": "“____ we were walking home, it started to rain heavily.” 空格填入何者最順暢？",
+                        "options": [
+                              "While",
+                              "As soon as",
+                              "Before"
+                        ],
+                        "correct": 0,
+                        "explanation": "後面是持續進行的動作（were walking），所以使用連接詞「While (當...之時)」最合適。"
+                  },
+                  {
+                        "q": "“I will text you as soon as I ____ to the hotel tomorrow.” 時間副詞子句時態，填入？",
+                        "options": [
+                              "will get",
+                              "get",
+                              "got"
+                        ],
+                        "correct": 1,
+                        "explanation": "在 as soon as (一...就) 引導的時間副詞子句中，要用現在簡單式 (get) 代替未來式。"
+                  },
+                  {
+                        "q": "“The classroom fell silent when the teacher ____ in.” 當老師走進來，空格填入？",
+                        "options": [
+                              "walks",
+                              "walked",
+                              "was walking"
+                        ],
+                        "correct": 1,
+                        "explanation": "描繪過去事件中，當某個單一動作發生時 (when)，後面接簡單過去式 (walked)。"
+                  }
+            ]
+      },
+      "13": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 5, 6, 15",
+            "quizzes": [
+                  {
+                        "q": "故事中「太陽在我們到達前就下山了」，下山動作使用 had set，主要原因是？",
+                        "options": [
+                              "下山是個習慣",
+                              "下山發生在抵達海灘（got to the beach）之前",
+                              "下山是正在進行的動作"
+                        ],
+                        "correct": 1,
+                        "explanation": "過去完成式 (had + P.P.) 的核心用法就是表達發生在另一個過去動作之前的「過去的過去」。"
+                  },
+                  {
+                        "q": "“While my brother was playing games, my mother ____ dinner.” 描述過去同時進行的事，填入？",
+                        "options": [
+                              "was cooking",
+                              "cooked",
+                              "had cooked"
+                        ],
+                        "correct": 0,
+                        "explanation": "當 While 引導兩個過去同時持續進行的動作時，兩邊都可以使用過去進行式。"
+                  },
+                  {
+                        "q": "“He failed the English exam because he ____ hard before.” 過去原因描述，填入？",
+                        "options": [
+                              "hadn't studied",
+                              "didn't study",
+                              "hasn't studied"
+                        ],
+                        "correct": 0,
+                        "explanation": "沒讀書（hadn't studied）是發生在考試不及格（failed）之前的「過去的過去」，應用過去完成式。"
+                  }
+            ]
+      },
+      "14": {
+            "source": "第二週「過去時態與故事大腦」綜合防禦性複習 (No New Input)",
+            "quizzes": [
+                  {
+                        "q": "在過去式故事中，當我們要交代當時「正在下雨」的背景環境，應使用哪種時態？",
+                        "options": [
+                              "過去簡單式 (It rained)",
+                              "過去進行式 (It was raining)",
+                              "過去完成式 (It had rained)"
+                        ],
+                        "correct": 1,
+                        "explanation": "交代故事背景的持續狀態，使用過去進行式（was/were + V-ing）能讓讀者腦海中產生畫面感。"
+                  },
+                  {
+                        "q": "“I ____ bite my nails when I was nervous, but I stopped last year.” 填入？",
+                        "options": [
+                              "am used to",
+                              "used to",
+                              "use to"
+                        ],
+                        "correct": 1,
+                        "explanation": "表示過去常有的習慣用 used to + VR。am used to 之後接 V-ing 代表現在適應某事。"
+                  },
+                  {
+                        "q": "“Yesterday, Jack told me he ____ his homework at school.” 傑克先寫完功課才告訴我，填入？",
+                        "options": [
+                              "finished",
+                              "had finished",
+                              "has finished"
+                        ],
+                        "correct": 1,
+                        "explanation": "寫完功課發生在告訴我（told）之前，屬於過去的過去，用過去完成式 had finished。"
+                  }
+            ]
+      },
+      "15": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 19-20 & DK《English for Everyone Level 2》Unit 21",
+            "quizzes": [
+                  {
+                        "q": "看到同學書包拉鍊開了，你當下決定過去幫他，你應該說？",
+                        "options": [
+                              "I am going to help you.",
+                              "I will help you.",
+                              "I help you."
+                        ],
+                        "correct": 1,
+                        "explanation": "當下立刻做出的決定或主動提供幫忙，英文習慣使用情態助動詞「will」。"
+                  },
+                  {
+                        "q": "“We ____ buy a new TV next month. We have saved enough money for it.” 有計畫的安排，填入？",
+                        "options": [
+                              "will",
+                              "are going to",
+                              "going to"
+                        ],
+                        "correct": 1,
+                        "explanation": "表示事先已經決定好、有計畫的安排，使用 be going to 比 will 更合適。"
+                  },
+                  {
+                        "q": "“Look at those black clouds! It ____ rain soon.” 看到黑雲的客觀跡象預測，填入？",
+                        "options": [
+                              "will",
+                              "is going to",
+                              "rains"
+                        ],
+                        "correct": 1,
+                        "explanation": "眼前有非常明確的客觀跡象（黑雲）而做出的天氣預測，用 be going to 最道地。"
+                  }
+            ]
+      },
+      "16": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 24 & DK《English for Everyone Level 2》Unit 22",
+            "quizzes": [
+                  {
+                        "q": "“At 3:00 PM tomorrow, students ____ their science test.” 填入何者最適當？",
+                        "options": [
+                              "will write",
+                              "will be writing",
+                              "are writing"
+                        ],
+                        "correct": 1,
+                        "explanation": "「明天下午三點」是一個未來的具體時間點，強調當時「正在進行」的動作，使用未來進行式「will be writing」。"
+                  },
+                  {
+                        "q": "“Don't call me at 10 PM tonight. I ____.” 表達那時正在睡覺，填入？",
+                        "options": [
+                              "will sleep",
+                              "will be sleeping",
+                              "sleeping"
+                        ],
+                        "correct": 1,
+                        "explanation": "晚上10點是未來的特定時刻，那時候「正在進行」睡覺動作，用未來進行式 will be sleeping。"
+                  },
+                  {
+                        "q": "“This time next Sunday, we ____ on a beach in Okinawa.” 預言下週此時的進行狀態，填入？",
+                        "options": [
+                              "will lie",
+                              "will be lying",
+                              "will lying"
+                        ],
+                        "correct": 1,
+                        "explanation": "表達未來某個具體時刻正在進行的動作，使用未來進行式 will be + V-ing。lie 的 V-ing 為 lying。"
+                  }
+            ]
+      },
+      "17": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 25 & DK《English for Everyone Level 2》Unit 29",
+            "quizzes": [
+                  {
+                        "q": "“If she ____ the exam next week, she will be very happy.” 空格填入？",
+                        "options": [
+                              "passes",
+                              "will pass",
+                              "passed"
+                        ],
+                        "correct": 0,
+                        "explanation": "在 if 引導的條件句中，即使是下週（next week），也要用現在簡單式（passes）來代替未來式。"
+                  },
+                  {
+                        "q": "“If it ____ sunny tomorrow, we will go on a picnic.” 條件句時態，填入？",
+                        "options": [
+                              "will be",
+                              "is",
+                              "was"
+                        ],
+                        "correct": 1,
+                        "explanation": "if 引導的未來條件句，條件子句用現在簡單式 (is) 代替未來式 (will be)。"
+                  },
+                  {
+                        "q": "“We won't go out if it ____ tomorrow.” 如果明天下雨我們就不出門，填入？",
+                        "options": [
+                              "rains",
+                              "will rain",
+                              "rained"
+                        ],
+                        "correct": 0,
+                        "explanation": "if 引導的副詞子句中，動詞 rains 使用現在簡單式代替未來式。"
+                  }
+            ]
+      },
+      "18": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 110 & DK《English for Everyone Level 2》Unit 20",
+            "quizzes": [
+                  {
+                        "q": "以下句子中，頻率副詞 always 的位置哪一個是正確的？",
+                        "options": [
+                              "He always is late for class.",
+                              "He is always late for class.",
+                              "He is late always for class."
+                        ],
+                        "correct": 1,
+                        "explanation": "頻率副詞位置規則是「be動詞之後，一般動詞之前」，所以 is always 是正確的。"
+                  },
+                  {
+                        "q": "“Our dog ____ barks at strangers.” 我們的小狗總是對陌生人叫，填入？",
+                        "options": [
+                              "always",
+                              "is always",
+                              "always is"
+                        ],
+                        "correct": 0,
+                        "explanation": "barks 是一般動詞，頻率副詞 always 要放在一般動詞之前，即 always barks。"
+                  },
+                  {
+                        "q": "“My desk is ____ the window.” 描述書桌在窗戶旁邊，填入？",
+                        "options": [
+                              "behind",
+                              "next to",
+                              "in front"
+                        ],
+                        "correct": 1,
+                        "explanation": "next to 意為「在...旁邊」。behind 是在後面，in front 要加 of 才是「在前面」。"
+                  }
+            ]
+      },
+      "19": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 82-84 & DK《English for Everyone Level 2》Unit 23",
+            "quizzes": [
+                  {
+                        "q": "“Whose pencil is this? Oh, it is ____.” 空格應填？",
+                        "options": [
+                              "my",
+                              "me",
+                              "mine"
+                        ],
+                        "correct": 2,
+                        "explanation": "後面沒有名詞，所以要用所有格代名詞「mine (我的東西)」，相當於 my pencil。"
+                  },
+                  {
+                        "q": "“Is this your book? No, it's ____. She left it here.” 這是她的書，填入？",
+                        "options": [
+                              "her",
+                              "hers",
+                              "she"
+                        ],
+                        "correct": 1,
+                        "explanation": "後面沒有名詞接續，要用所有格代名詞 hers (她的書)。第一個選項 her 是所有格，後面必須接 book。"
+                  },
+                  {
+                        "q": "“Students did all the projects by ____.” 學生們獨立完成所有專案，填入？",
+                        "options": [
+                              "them",
+                              "themselves",
+                              "their"
+                        ],
+                        "correct": 1,
+                        "explanation": "by themselves 意為「獨立/靠他們自己」，themselves 為複數反身代名詞。"
+                  }
+            ]
+      },
+      "20": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 19, 20, 25",
+            "quizzes": [
+                  {
+                        "q": "信中 “If I pass the exam, I will celebrate.” 這句 if 後方動詞 pass 用現在式的原因是？",
+                        "options": [
+                              "因為事件發生在過去",
+                              "因為 if 條件子句中，現在式代替未來式",
+                              "因為主詞是 I"
+                        ],
+                        "correct": 1,
+                        "explanation": "在 if 引導的條件副詞子句中，強制使用現在式代替未來式，這是國中會考年年必考的文法鐵律。"
+                  },
+                  {
+                        "q": "“This time tomorrow, we ____ our English presentation.” 明天這個時候我們正在做報告，填入？",
+                        "options": [
+                              "will do",
+                              "will be doing",
+                              "are doing"
+                        ],
+                        "correct": 1,
+                        "explanation": "未來特定時間點正在進行的動作，使用未來進行式 will be doing。"
+                  },
+                  {
+                        "q": "“I'm sure Jack ____ a great teacher in the future.” 預測未來，填入？",
+                        "options": [
+                              "is going to be",
+                              "will be",
+                              "is being"
+                        ],
+                        "correct": 1,
+                        "explanation": "個人主觀猜測與信心預言，使用 will be 最為自然。"
+                  }
+            ]
+      },
+      "21": {
+            "source": "第三週「未來式與代名詞系統」綜合防禦性複習 (No New Input)",
+            "quizzes": [
+                  {
+                        "q": "本週最核心的會考陷阱「條件句 if it rains tomorrow」中，rains 使用現在式的主要原因是？",
+                        "options": [
+                              "因為下雨是個日常習慣",
+                              "因為 if 副詞子句中要用現在簡單式代替未來式",
+                              "因為 rains 是第三人稱單數"
+                        ],
+                        "correct": 1,
+                        "explanation": "If / when 引導的條件或時間子句中，以現在簡單式代替未來式，是本週最需要固化的直覺。"
+                  },
+                  {
+                        "q": "反身代名詞的位置規則中，若要表達「我自己寫完作業」，應該寫？",
+                        "options": [
+                              "I did it by me.",
+                              "I did it myself.",
+                              "I did it for mine."
+                        ],
+                        "correct": 1,
+                        "explanation": "表達自己親自做某事，用主詞搭配反身代名詞 I did it myself 或 by myself。"
+                  },
+                  {
+                        "q": "“I ____ help you carry these heavy boxes.” 當下看到同學需要協助，臨時決定出手，填？",
+                        "options": [
+                              "will",
+                              "am going to",
+                              "shall"
+                        ],
+                        "correct": 0,
+                        "explanation": "當下臨時起意的幫助或決定，用 will 最道地。"
+                  }
+            ]
+      },
+      "22": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 42-44 & DK《English for Everyone Level 2》Unit 24",
+            "quizzes": [
+                  {
+                        "q": "“Our classroom ____ every afternoon by the students.” 空格應填？",
+                        "options": [
+                              "cleans",
+                              "is cleaned",
+                              "was cleaned"
+                        ],
+                        "correct": 1,
+                        "explanation": "教室是被清掃的對象，且時間是「every afternoon (每天下午)」代表現在常態事實，故用現在被動語態「is cleaned」。"
+                  },
+                  {
+                        "q": "“The window ____ by Jack yesterday during the break.” 過去的被動動作，填入？",
+                        "options": [
+                              "is broken",
+                              "was broken",
+                              "broke"
+                        ],
+                        "correct": 1,
+                        "explanation": "時間是「yesterday (昨天)」，且窗戶是被打破的，故使用過去被動語態「was broken (was/were + P.P.)」。"
+                  },
+                  {
+                        "q": "將主動句 “My father painted this wall.” 改為被動句，正確的是？",
+                        "options": [
+                              "This wall paints by my father.",
+                              "This wall was painted by my father.",
+                              "This wall painted my father."
+                        ],
+                        "correct": 1,
+                        "explanation": "被動語態公式為「主詞 (This wall) + be動詞 (was) + P.P. (painted) + by + 動作執行者 (my father)」。"
+                  }
+            ]
+      },
+      "23": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 53-54",
+            "quizzes": [
+                  {
+                        "q": "“I enjoy ____ books in the library.” 空格應填入？",
+                        "options": [
+                              "to read",
+                              "reading",
+                              "read"
+                        ],
+                        "correct": 1,
+                        "explanation": "enjoy 之後只接動名詞 (V-ing) 作為受詞。"
+                  },
+                  {
+                        "q": "“She decided ____ a new laptop next week.” 空格應填？",
+                        "options": [
+                              "to buy",
+                              "buying",
+                              "buy"
+                        ],
+                        "correct": 0,
+                        "explanation": "decide (決定) 後方只能接不定詞 to + VR 作受詞。"
+                  },
+                  {
+                        "q": "“We practiced ____ English with the foreign teacher.” 空格應填？",
+                        "options": [
+                              "to speak",
+                              "speaking",
+                              "speak"
+                        ],
+                        "correct": 1,
+                        "explanation": "practice (練習) 後方只搭配動名詞 V-ing。"
+                  }
+            ]
+      },
+      "24": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 105-107 & DK《English for Everyone Level 2》Unit 30",
+            "quizzes": [
+                  {
+                        "q": "“An elephant is ____ than a horse.” 空格應填？",
+                        "options": [
+                              "big",
+                              "bigger",
+                              "more big"
+                        ],
+                        "correct": 1,
+                        "explanation": "單音節形容詞 big 的比較級要重複字尾加 er，即 bigger。"
+                  },
+                  {
+                        "q": "“This is the ____ movie I have ever watched.” 這是我看過最棒的電影，填入？",
+                        "options": [
+                              "goodest",
+                              "better",
+                              "best"
+                        ],
+                        "correct": 2,
+                        "explanation": "good 的最高級為不規則變化的 best (good - better - best)。"
+                  },
+                  {
+                        "q": "“Health is ____ than money.” 健康比錢更重要，填入？",
+                        "options": [
+                              "more important",
+                              "importanter",
+                              "most important"
+                        ],
+                        "correct": 0,
+                        "explanation": "多音節形容詞 important 比較級前面要加 more，即 more important。"
+                  }
+            ]
+      },
+      "25": {
+            "source": "Raymond Murphy《English Grammar in Use》Unit 92-94 & 黃亭瑋《英文文法有一套》第四章：關係代名詞",
+            "quizzes": [
+                  {
+                        "q": "“I like the girl ____ has long hair.” 空格應填？",
+                        "options": [
+                              "who",
+                              "which",
+                              "whose"
+                        ],
+                        "correct": 0,
+                        "explanation": "先行詞是人 (the girl)，關係代名詞在子句中作主格，應填入 who (或 that)。"
+                  },
+                  {
+                        "q": "“This is the book ____ I bought yesterday.” 這是我昨天買的書，填入？",
+                        "options": [
+                              "who",
+                              "which",
+                              "whose"
+                        ],
+                        "correct": 1,
+                        "explanation": "先行詞是事物 (the book)，關係代名詞作受格，應填入 which (或 that)。"
+                  },
+                  {
+                        "q": "“Do you know the boy ____ dog was lost?” 你認識那隻狗走丟了的男孩嗎？",
+                        "options": [
+                              "who",
+                              "whose",
+                              "which"
+                        ],
+                        "correct": 1,
+                        "explanation": "修飾「男孩的」狗，表示所有關係，關係代名詞用所有格 whose。"
+                  }
+            ]
+      },
+      "26": {
+            "source": "阿部一《讓英文瞬間變強的101個動詞》：動詞 GET 的多重狀態轉化",
+            "quizzes": [
+                  {
+                        "q": "“It's late. It is ____ dark outside.” 天黑了，空格填？",
+                        "options": [
+                              "getting",
+                              "doing",
+                              "making"
+                        ],
+                        "correct": 0,
+                        "explanation": "get 可以表達「狀態的逐漸改變」（變得...），天色漸漸變暗用 getting dark。"
+                  },
+                  {
+                        "q": "“I got a nice letter from my teacher today.” 句中的 got 代表什麼意思？",
+                        "options": [
+                              "理解 (understand)",
+                              "收到 (received)",
+                              "到達 (arrived)"
+                        ],
+                        "correct": 1,
+                        "explanation": "got a letter 意為收到信件，got 在此處為 receive (收到) 的過去式。"
+                  },
+                  {
+                        "q": "“Do you get what the teacher just said?” 句中的 get 代表什麼意思？",
+                        "options": [
+                              "理解 (understand)",
+                              "買 (buy)",
+                              "變得 (become)"
+                        ],
+                        "correct": 0,
+                        "explanation": "口語中 Do you get it? 意為「你懂了嗎？/你理解了嗎？」，get 在此為 understand。"
+                  }
+            ]
+      },
+      "27": {
+            "source": "阿部一《讓英文瞬間變強的101個動詞》：動詞 TAKE 的承載與花費時間",
+            "quizzes": [
+                  {
+                        "q": "“It ____ me two hours to do my homework yesterday.” 花費時間，空格填？",
+                        "options": [
+                              "took",
+                              "spent",
+                              "cost"
+                        ],
+                        "correct": 0,
+                        "explanation": "公式為：It takes + 人 + 時間 + to V。主詞是虛主詞 It，故用動詞 take (過去式為 took)。"
+                  },
+                  {
+                        "q": "“Please ____ this bus to the city library.” 搭乘這班公車，空格填？",
+                        "options": [
+                              "take",
+                              "get",
+                              "ride"
+                        ],
+                        "correct": 0,
+                        "explanation": "搭乘大眾交通工具（公車、捷運、火車等）習慣用動詞 take。"
+                  },
+                  {
+                        "q": "“You look sick. Please ____ this medicine.” 吃藥的動詞，空格填？",
+                        "options": [
+                              "eat",
+                              "take",
+                              "drink"
+                        ],
+                        "correct": 1,
+                        "explanation": "英文中「吃藥」習慣用 take medicine，不能用 eat medicine。"
+                  }
+            ]
+      },
+      "28": {
+            "source": "第四週「關係子句與萬用動詞」綜合防禦性複習 (No New Input)",
+            "quizzes": [
+                  {
+                        "q": "“英文中 Although (雖然) 和 but (但是) 可以同時連用嗎？”",
+                        "options": [
+                              "可以",
+                              "不行",
+                              "看情況"
+                        ],
+                        "correct": 1,
+                        "explanation": "雙連接詞 (Although / but) 絕對不能同時出現在同一個句子中，這是國中會考經典文法陷阱。"
+                  },
+                  {
+                        "q": "“I plan ____ to England next summer.” 填入？",
+                        "options": [
+                              "to travel",
+                              "traveling",
+                              "travel"
+                        ],
+                        "correct": 0,
+                        "explanation": "plan (計畫) 後面只能接 to + VR 作為受詞。"
+                  },
+                  {
+                        "q": "“English is ____ all over the world.” 英語被廣泛使用，填入？",
+                        "options": [
+                              "speak",
+                              "spoken",
+                              "speaking"
+                        ],
+                        "correct": 1,
+                        "explanation": "主詞是 English，屬於被動語態 (be + P.P.)，speak 的 P.P. 是 spoken。"
+                  }
+            ]
+      },
+      "29": {
+            "source": "Amy Gillett《Speak English Like an American》Lesson 1: Bob's Day at Work",
+            "quizzes": [
+                  {
+                        "q": "“I have a big test tomorrow. I need to ____ tonight.” 意為努力讀書，填？",
+                        "options": [
+                              "hit the books",
+                              "lost my cool",
+                              "go Dutch"
+                        ],
+                        "correct": 0,
+                        "explanation": "hit the books 是美式俚語，意指「努力讀書/開夜車」。"
+                  },
+                  {
+                        "q": "“He lost his cool when his phone broke.” 句中的 lost his cool 代表？",
+                        "options": [
+                              "變得很酷",
+                              "失去冷靜/發脾氣",
+                              "手機變冰了"
+                        ],
+                        "correct": 1,
+                        "explanation": "lose one's cool 意指「失去冷靜、動怒、發脾氣」。"
+                  },
+                  {
+                        "q": "“Do you have five bucks? I want to buy a drink.” 句中的 buck 代表？",
+                        "options": [
+                              "美金元 (dollar)",
+                              "書籍",
+                              "硬幣"
+                        ],
+                        "correct": 0,
+                        "explanation": "buck 是美元 (dollar) 的通俗口語說法。"
+                  }
+            ]
+      },
+      "30": {
+            "source": "Amy Gillett《Speak English Like an American》Lesson 3: Ted's Day at School",
+            "quizzes": [
+                  {
+                        "q": "“This box is very heavy. Can you ____?” 請求別人幫忙，填？",
+                        "options": [
+                              "give me a hand",
+                              "lose your cool",
+                              "go Dutch"
+                        ],
+                        "correct": 0,
+                        "explanation": "give someone a hand 意為「幫某人一個忙/協助某人」。"
+                  },
+                  {
+                        "q": "“Jack is in hot water because he broke the classroom window.” 句中 in hot water 代表？",
+                        "options": [
+                              "洗熱水澡",
+                              "遇到大麻煩/處境困難",
+                              "非常溫暖"
+                        ],
+                        "correct": 1,
+                        "explanation": "be in hot water 比喻「陷入困境、遇到大麻煩」，像掉進熱水裡一樣。"
+                  },
+                  {
+                        "q": "“I'd love to help you, but my hands are tied.” 句中 my hands are tied 代表？",
+                        "options": [
+                              "我手被綁架了",
+                              "無能為力/受限制無法幫忙",
+                              "我手很酸"
+                        ],
+                        "correct": 1,
+                        "explanation": "my hands are tied 代表「無能為力、受到規章限制而無法出手相助」。"
+                  }
+            ]
+      },
+      "31": {
+            "source": "Amy Gillett《Speak English Around Town》Lesson 2: Shopping in the Mall",
+            "quizzes": [
+                  {
+                        "q": "“This new magic wand is so expensive. It cost ____.” 昂貴代價，填？",
+                        "options": [
+                              "an arm and a leg",
+                              "a hand",
+                              "a buck"
+                        ],
+                        "correct": 0,
+                        "explanation": "cost an arm and a leg 比喻「代價高昂、非常昂貴」。"
+                  },
+                  {
+                        "q": "“We paid through the nose for this dinner.” 句中 paid through the nose 代表？",
+                        "options": [
+                              "鼻子流血",
+                              "付了冤枉錢/花大筆錢",
+                              "免費吃晚餐"
+                        ],
+                        "correct": 1,
+                        "explanation": "pay through the nose 意指「付了極昂貴/冤枉的價格」。"
+                  },
+                  {
+                        "q": "“The ice cream here is out of this world!” 句中 out of this world 代表？",
+                        "options": [
+                              "外星人的",
+                              "極為美味/好極了",
+                              "融化了"
+                        ],
+                        "correct": 1,
+                        "explanation": "out of this world 口語用來讚美事物「棒極了、無與倫比」。"
+                  }
+            ]
+      },
+      "32": {
+            "source": "Amy Gillett《Speak English Around Town》Lesson 1: Ordering Pizza",
+            "quizzes": [
+                  {
+                        "q": "“Look at the double cheese pizza! My mouth is ____.” 流口水，填？",
+                        "options": [
+                              "watering",
+                              "crying",
+                              "eating"
+                        ],
+                        "correct": 0,
+                        "explanation": "one's mouth is watering 意指「流口水、垂涎三尺」。"
+                  },
+                  {
+                        "q": "“Hey Jack, what's up?” 句中的 what's up 代表？",
+                        "options": [
+                              "往上看",
+                              "近況如何/怎麼了",
+                              "你好嗎(非常正式)"
+                        ],
+                        "correct": 1,
+                        "explanation": "what's up? 是美式生活中極為普遍的打招呼用語，意指「最近如何？/有什麼事嗎？」"
+                  },
+                  {
+                        "q": "“I'm feeling under the weather today. I can't go to school.” 句中 under the weather 代表？",
+                        "options": [
+                              "在天氣之下",
+                              "身體不適/不太舒服",
+                              "在戶外"
+                        ],
+                        "correct": 1,
+                        "explanation": "feel under the weather 是身體微恙、不太舒服的慣用語。"
+                  }
+            ]
+      },
+      "33": {
+            "source": "Amy Gillett《Speak English Like an American》Lesson 5: Bob Visits the Baker",
+            "quizzes": [
+                  {
+                        "q": "“We decided to hang out at the library.” 句中 hang out 代表？",
+                        "options": [
+                              "把衣服掛在外面",
+                              "閒晃/聚會/鬼混",
+                              "打電話"
+                        ],
+                        "correct": 1,
+                        "explanation": "hang out 意指與朋友在某處聚會、閒混度過時光。"
+                  },
+                  {
+                        "q": "“Let's go Dutch on this magic ice cream.” 句中 go Dutch 代表？",
+                        "options": [
+                              "去荷蘭旅遊",
+                              "各自付帳 (AA制)",
+                              "老闆請客"
+                        ],
+                        "correct": 1,
+                        "explanation": "go Dutch 代表「各自結帳/AA制」。"
+                  },
+                  {
+                        "q": "“Put your wallet away; it's on me tonight.” 句中 it's on me 代表？",
+                        "options": [
+                              "這餐我請客",
+                              "放在我頭上",
+                              "壓在我身上"
+                        ],
+                        "correct": 0,
+                        "explanation": "It's on me. 代表「我請客/這頓算我的」。"
+                  }
+            ]
+      },
+      "34": {
+            "source": "阿部一《讓英文瞬間變強的101個動詞》：動詞 MAKE 的使役與創造魔法",
+            "quizzes": [
+                  {
+                        "q": "“The funny clown made the students ____ loudly.”",
+                        "options": [
+                              "laugh",
+                              "to laugh",
+                              "laughing"
+                        ],
+                        "correct": 0,
+                        "explanation": "make 是使役動詞，後面要接受詞（the students）加原形動詞（laugh）。"
+                  },
+                  {
+                        "q": "“We should try our best not to make ____ in our exams.” 犯錯，填？",
+                        "options": [
+                              "mistakes",
+                              "errors",
+                              "wrong"
+                        ],
+                        "correct": 0,
+                        "explanation": "「犯錯」的慣用搭配詞是 make mistakes。"
+                  },
+                  {
+                        "q": "“The strict coach made us ____ 10 laps around the field.” 跑步，填？",
+                        "options": [
+                              "run",
+                              "to run",
+                              "running"
+                        ],
+                        "correct": 0,
+                        "explanation": "使役動詞 make 表達強迫命令，後方受詞 (us) 後面要接原形動詞 run。"
+                  }
+            ]
+      },
+      "35": {
+            "source": "第五週「美式常用口語與情境」綜合防禦性複習 (No New Input)",
+            "quizzes": [
+                  {
+                        "q": "“片語 in hot water 是什麼意思？”",
+                        "options": [
+                              "在溫泉裡泡澡",
+                              "遇到大麻煩/處境困難",
+                              "非常熱心"
+                        ],
+                        "correct": 1,
+                        "explanation": "in hot water 比喻像掉進熱水裡一樣處境危險、遇到大麻煩。"
+                  },
+                  {
+                        "q": "“片語 cost an arm and a leg 是什麼意思？”",
+                        "options": [
+                              "非常便宜",
+                              "代價昂貴/極為昂貴",
+                              "需要動手術"
+                        ],
+                        "correct": 1,
+                        "explanation": "此片語比喻某樣商品價格高昂到像要切掉手腳來換一樣。"
+                  },
+                  {
+                        "q": "當你想跟朋友表示「這餐算我的，我請客」，應該說？",
+                        "options": [
+                              "It is on me.",
+                              "It is under me.",
+                              "Go Dutch."
+                        ],
+                        "correct": 0,
+                        "explanation": "It is on me 意為我買單請客；Go Dutch 是 AA制。"
+                  }
+            ]
+      },
+      "36": {
+            "source": "清水建二《英文單字語源圖鑑》第 1 章：字首 sub- & trans-",
+            "quizzes": [
+                  {
+                        "q": "“單字 subway (地鐵) 中的字首 sub- 代表什麼方向含意？”",
+                        "options": [
+                              "向外 (out)",
+                              "在...下方 (under)",
+                              "跨越 (across)"
+                        ],
+                        "correct": 1,
+                        "explanation": "sub- 代表「在...下方」，way 是路，在地下走的路即為 subway (地鐵)。"
+                  },
+                  {
+                        "q": "“單字 transport (運輸) 中的字首 trans- 代表什麼含意？”",
+                        "options": [
+                              "向下",
+                              "跨越/穿過",
+                              "重複"
+                        ],
+                        "correct": 1,
+                        "explanation": "trans- 代表「跨越、穿過」(across)。port 是港口，跨越港口搬運即為運輸。"
+                  },
+                  {
+                        "q": "“marine 代表海洋，sub- 代表下方，則 submarine 意指？”",
+                        "options": [
+                              "潛水艇",
+                              "航空母艦",
+                              "海洋垃圾"
+                        ],
+                        "correct": 0,
+                        "explanation": "sub- (在...下方) + marine (海洋) = 潛水艇。"
+                  }
+            ]
+      },
+      "37": {
+            "source": "清水建二《英文單字語源圖鑑》第 1 章：字首 ex- & im-/in-",
+            "quizzes": [
+                  {
+                        "q": "“將貨物往港口外 (ex-) 運送，這個單字是？”",
+                        "options": [
+                              "export (出口)",
+                              "import (進口)",
+                              "transport (運輸)"
+                        ],
+                        "correct": 0,
+                        "explanation": "ex- (向外) + port (港口) = export (出口)。"
+                  },
+                  {
+                        "q": "“將貨物往港口內 (im-) 運送，這個單字是？”",
+                        "options": [
+                              "export (出口)",
+                              "import (進口)",
+                              "support (支持)"
+                        ],
+                        "correct": 1,
+                        "explanation": "im- (向內) + port (港口) = import (進口)。"
+                  },
+                  {
+                        "q": "“字首 ex- 代表向外，it 代表走，則 exit 意指？”",
+                        "options": [
+                              "進口",
+                              "安全出口",
+                              "高速公路"
+                        ],
+                        "correct": 1,
+                        "explanation": "ex- (向外) + it (走) = 往外走的地方，即「安全出口」。"
+                  }
+            ]
+      },
+      "38": {
+            "source": "清水建二《英文單字語源圖鑑》第 2 章：字首 uni- & bi-",
+            "quizzes": [
+                  {
+                        "q": "“單字 bicycle (腳踏車) 中的字首 bi- 代表數字多少的含意？”",
+                        "options": [
+                              "一 (one)",
+                              "二 (two)",
+                              "三 (three)"
+                        ],
+                        "correct": 1,
+                        "explanation": "bi- 代表「雙/兩個」，cycle 是輪子。有兩個輪子的車即為 bicycle (腳踏車)。"
+                  },
+                  {
+                        "q": "“單字 uniform (制服) 中的字首 uni- 代表數字多少的含意？”",
+                        "options": [
+                              "一 (one)",
+                              "二 (two)",
+                              "多個 (many)"
+                        ],
+                        "correct": 0,
+                        "explanation": "uni- 代表「單一/一個」，form 是樣式。大家穿同一種樣式的衣服即為 uniform (制服)。"
+                  },
+                  {
+                        "q": "“能說兩種語言 (lingual) 的人，我們稱他為 ____。”",
+                        "options": [
+                              "unilingual",
+                              "bilingual",
+                              "multilingual"
+                        ],
+                        "correct": 1,
+                        "explanation": "bi- (二) + lingual (語言的) = bilingual (雙語的/能說雙語的人)。"
+                  }
+            ]
+      },
+      "39": {
+            "source": "黃亭瑋《英文文法有一套》章節 2：介系詞 at, on, in 的時間與空間定位",
+            "quizzes": [
+                  {
+                        "q": "“My birthday is ____ October, and my party is ____ October 15.”",
+                        "options": [
+                              "in / on",
+                              "on / in",
+                              "at / on"
+                        ],
+                        "correct": 0,
+                        "explanation": "月份 (October) 前面配介系詞 in；若是具體某一天（如 Oct 15）則配 on。"
+                  },
+                  {
+                        "q": "“There is a dictionary ____ the desk.” 字典在書桌表面上，填入？",
+                        "options": [
+                              "at",
+                              "on",
+                              "in"
+                        ],
+                        "correct": 1,
+                        "explanation": "on 強調物體與表面的接觸與附著，在書桌「表面上」用 on。"
+                  },
+                  {
+                        "q": "“We scheduled a meeting ____ 8:00 AM in the morning.” 特定點時間，填入？",
+                        "options": [
+                              "at",
+                              "on",
+                              "in"
+                        ],
+                        "correct": 0,
+                        "explanation": "在特定的精確時間點 (8:00 AM) 前面，要使用介系詞 at。"
+                  }
+            ]
+      },
+      "40": {
+            "source": "黃亭瑋《英文文法有一套》章節 8：會考陷阱題防禦",
+            "quizzes": [
+                  {
+                        "q": "“Although it was very cold, ____ went swimming.”",
+                        "options": [
+                              "but he",
+                              "he",
+                              "still he but"
+                        ],
+                        "correct": 1,
+                        "explanation": "連接詞 Although (雖然) 引導句子時，後半句決不能加 but。故選 he。"
+                  },
+                  {
+                        "q": "“The doctor made the sick patient ____ in bed for three days.”",
+                        "options": [
+                              "stay",
+                              "to stay",
+                              "staying"
+                        ],
+                        "correct": 0,
+                        "explanation": "使役動詞 make + 受詞 (the patient) + 原形動詞 (stay)。"
+                  },
+                  {
+                        "q": "“Although she studied hard, she ____ the science test.”",
+                        "options": [
+                              "failed",
+                              "but failed",
+                              "was failed"
+                        ],
+                        "correct": 0,
+                        "explanation": "Although 與 but 互斥，後半句不能加 but，故直接加動詞句 failed 即可。"
+                  }
+            ]
+      },
+      "41": {
+            "source": "黃亭瑋《英文文法有一套》+ 卡斯滕《冠軍記憶術》：防禦性複習與心智固化",
+            "quizzes": [
+                  {
+                        "q": "“面對英文考試，最有建設性的複習材料是？”",
+                        "options": [
+                              "重新買一本新書",
+                              "專注複習防禦性錯題本，把過去的弱點補好",
+                              "死記字典"
+                        ],
+                        "correct": 1,
+                        "explanation": "複習自己常錯的漏洞（防禦性錯題本）是考前衝刺效率最高的方法。"
+                  },
+                  {
+                        "q": "“記憶宮殿法 (Method of Loci) 的核心是將資訊轉化為？”",
+                        "options": [
+                              "無意義的文字",
+                              "荒謬有趣的立體視覺圖像並擺在熟悉的位置",
+                              "重複抄寫"
+                        ],
+                        "correct": 1,
+                        "explanation": "藉由荒謬有趣的圖像與空間位置結合，能強效刺激海馬體形成長期記憶。"
+                  },
+                  {
+                        "q": "“建立防禦性錯題本的根本目的是？”",
+                        "options": [
+                              "寫滿整本筆記給父母看",
+                              "找出盲點並在腦中固化，避免重複犯錯",
+                              "增加書寫練習"
+                        ],
+                        "correct": 1,
+                        "explanation": "錯題本的根本用意是抓出自己思考的盲點與語法肌肉的漏洞，在考前集中修補。"
+                  }
+            ]
+      },
+      "42": {
+            "source": "42天完整英語肌肉與記憶內化結業 (No New Input)",
+            "quizzes": [
+                  {
+                        "q": "“恭喜通關！以下哪項是維持英語肌肉直覺的最好習慣？”",
+                        "options": [
+                              "完全不再碰英文",
+                              "每天用英文自我描述生活 (自言自語法)，維持宮殿走讀",
+                              "背誦一整本字典"
+                        ],
+                        "correct": 1,
+                        "explanation": "每天在生活中持續應用與提取，是固化語言肌肉的唯一法則。"
+                  },
+                  {
+                        "q": "“在 42 天的旅程中，我們透過什麼方法防止遺忘？”",
+                        "options": [
+                              "空間記憶宮殿與間隔重複 (Spaced Repetition)",
+                              "死記硬背",
+                              "每天刷題"
+                        ],
+                        "correct": 0,
+                        "explanation": "將荒謬有趣的視覺圖像擺在熟悉的位置（空間記憶宮殿），並結合間隔重複提取，是最高效的記憶法。"
+                  },
+                  {
+                        "q": "“恭喜你完成 42 天挑戰！你下一步的冒險是？”",
+                        "options": [
+                              "把英文全部忘掉",
+                              "在日常生活中用自言自語法活化單字，挑戰多益普及或會考！",
+                              "把手機網頁刪掉"
+                        ],
+                        "correct": 1,
+                        "explanation": "恭喜成為英語大魔導士！繼續在日常中提取，你將無所畏懼！"
+                  }
+            ]
+      }
+};
+
+    // 國中生 2000 單字魔法資料庫 (對應每日主題，配合諧音/聯想記憶法)
+    const juniorHighVocabDB = {
+      1: [
+        { word: "active", phonetic: "/ˈæktɪv/", definition: "活躍的/積極的", tip: "act (行動) + ive (愛動的) ➔ 活躍的！", example: {en: "She is very active in class.", zh: "她在課堂上非常積極。"} },
+        { word: "diligent", phonetic: "/ˈdɪlɪdʒənt/", definition: "勤奮的", tip: "dili (地利) + gent (紳士) ➔ 占盡天時地利還很勤勞的紳士！", example: {en: "He is diligent and never gives up.", zh: "他很勤奮，從不放棄。"} },
+        { word: "focus", phonetic: "/ˈfoʊkəs/", definition: "專注", tip: "諧音「偷看書」➔ 為了考試，要非常「專注」地偷看書！", example: {en: "Please focus on the teacher's words.", zh: "請專注聽老師說話。"} },
+        { word: "lecture", phonetic: "/ˈlektʃər/", definition: "課堂/講座", tip: "lect (選/讀) + ure ➔ 老師選書來讀 ➔ 課堂。", example: {en: "The science lecture was interesting.", zh: "這堂科學課很有趣。"} },
+        { word: "notebook", phonetic: "/ˈnoʊtˌbʊk/", definition: "筆記本", tip: "note (筆記) + book (書) ➔ 抄筆記的書 ➔ 筆記本。", example: {en: "I write notes in my notebook.", zh: "我在筆記本裡記筆記。"} }
+      ],
+      2: [
+        { word: "uniform", phonetic: "/ˈjuːnɪfɔːrm/", definition: "制服", tip: "uni (單一) + form (形式) ➔ 單一形式的衣服 ➔ 制服！", example: {en: "We wear uniforms to school every day.", zh: "我們每天穿制服上學。"} },
+        { word: "sneakers", phonetic: "/ˈsniːkərz/", definition: "運動鞋", tip: "sneak (偷偷走路) + ers ➔ 穿軟底鞋容易偷偷走 ➔ 運動鞋。", example: {en: "I bought new sneakers for PE class.", zh: "我買了新的運動鞋上體育課。"} },
+        { word: "belt", phonetic: "/ˈbelt/", definition: "皮帶/腰帶", tip: "諧音「綁它」➔ 把褲子攔腰「綁它」➔ 皮帶。", example: {en: "He forgot to wear his belt today.", zh: "他今天忘記繫皮帶了。"} },
+        { word: "closet", phonetic: "/ˈklɑːzɪt/", definition: "衣櫃/壁櫥", tip: "close (關閉) + et (小空間) ➔ 關起來的小房間 ➔ 衣櫃。", example: {en: "My clothes are in the closet.", zh: "我的衣服在衣櫃裡。"} },
+        { word: "cap", phonetic: "/ˈkæp/", definition: "帽子/鴨舌帽", tip: "音似「蓋跑車」➔ 戴上它蓋住頭部 ➔ 鴨舌帽。", example: {en: "She wears a cap when it is sunny.", zh: "天晴時她會戴帽子。"} }
+      ],
+      3: [
+        { word: "agreement", phonetic: "/əˈɡriːmənt/", definition: "協議/一致", tip: "agree (同意) + ment (名詞字尾) ➔ 協議。", example: {en: "We made an agreement to be on time.", zh: "我們達成準時到校的協議。"} },
+        { word: "rule", phonetic: "/ruːl/", definition: "規則/統治", tip: "諧音「路」➔ 走在大路上就要遵守交通「規則」。", example: {en: "Every class has its own rules.", zh: "每個班級都有自己的規則。"} },
+        { word: "correct", phonetic: "/kəˈrekt/", definition: "正確的/改正", tip: "cor (共同) + rect (直/正) ➔ 大家一起把它變直 ➔ 正確的。", example: {en: "Please correct your homework carefully.", zh: "請仔細訂正你的作業。"} },
+        { word: "mistake", phonetic: "/mɪˈsteɪk/", definition: "錯誤", tip: "mis (錯) + take (拿) ➔ 拿錯了 ➔ 錯誤。", example: {en: "Do not worry about making mistakes.", zh: "犯錯不用擔心。"} },
+        { word: "grade", phonetic: "/ɡreɪd/", definition: "成績/年級", tip: "諧音「葛雷多」➔ 獲得「葛雷多 (great)」的「成績」！", example: {en: "My grade in English got better.", zh: "我的英文成績進步了。"} }
+      ],
+      4: [
+        { word: "permit", phonetic: "/pərˈmɪt/", definition: "允許/許可證", tip: "per (穿過) + mit (送出) ➔ 讓你送出去 ➔ 允許。", example: {en: "You need a permit to enter the lab.", zh: "你需要許可才能進入實驗室。"} },
+        { word: "polite", phonetic: "/pəˈlaɪt/", definition: "有禮貌的", tip: "po (婆) + lite (賴床) ➔ 老婆婆起床不賴床 ➔ 很懂事「有禮貌的」。", example: {en: "Always be polite to your teachers.", zh: "對老師要保持有禮貌。"} },
+        { word: "borrow", phonetic: "/ˈbɑːroʊ/", definition: "借入", tip: "bor (刨) + row (肉) ➔ 找人家「借」刨肉機來吃火鍋。", example: {en: "Can I borrow your eraser?", zh: "我可以借你的橡皮擦嗎？"} },
+        { word: "lend", phonetic: "/lend/", definition: "借出/借給", tip: "諧音「攔得」➔ 有人要借錢，我立刻攔得他「借出」！", example: {en: "She lent me her dictionary.", zh: "她把字典借給我。"} },
+        { word: "request", phonetic: "/rɪˈkwest/", definition: "請求/要求", tip: "re (再) + quest (探索) ➔ 一再請求尋找寶藏 ➔ 請求。", example: {en: "He made a request to leave early.", zh: "他請求提早離開。"} }
+      ],
+      5: [
+        { word: "expensive", phonetic: "/ɪkˈspensɪv/", definition: "昂貴的", tip: "ex (出) + pens (花錢) + ive ➔ 花大錢的 ➔ 昂貴的。", example: {en: "That pencil case is too expensive.", zh: "那個鉛筆盒太貴了。"} },
+        { word: "backpack", phonetic: "/ˈbækˌpæk/", definition: "雙肩書包", tip: "back (背部) + pack (包包) ➔ 背在後背的包 ➔ 書包。", example: {en: "My backpack is heavy today.", zh: "我今天的書包很重。"} },
+        { word: "leather", phonetic: "/ˈleðər/", definition: "皮革的", tip: "諧音「拉扯」➔ 皮革非常堅韌，隨便「拉扯」都不會破！", example: {en: "This leather bag is very durable.", zh: "這個皮包非常耐用。"} },
+        { word: "beautiful", phonetic: "/ˈbjuːtɪfl/", definition: "漂亮的", tip: "beauty (美麗) + ful (充滿) ➔ 充滿美麗 ➔ 漂亮的。", example: {en: "The scenery here is beautiful.", zh: "這裡的風景很漂亮。"} },
+        { word: "plastic", phonetic: "/ˈplæstɪk/", definition: "塑膠的", tip: "諧音「陪拉客」➔ 塑膠公仔放在門口「陪拉客」➔ 塑膠的。", example: {en: "The plastic ruler broke in half.", zh: "塑膠尺斷成兩半了。"} }
+      ],
+      6: [
+        { word: "weekend", phonetic: "/ˈwiːkˌend/", definition: "週末", tip: "week (星期) + end (結束) ➔ 一星期的尾端 ➔ 週末。", example: {en: "I love reading on weekends.", zh: "我喜歡在週末讀書。"} },
+        { word: "leisure", phonetic: "/ˈliːʒər/", definition: "休閒/空閒", tip: "諧音「離職」➔ 離職之後就有大把「休閒」時間啦！", example: {en: "He spends his leisure time drawing.", zh: "他利用休閒時間畫畫。"} },
+        { word: "habit", phonetic: "/ˈhæbɪt/", definition: "習慣", tip: "ha (哈) + bit (咬) ➔ 一直哈哈大笑咬嘴唇的壞「習慣」。", example: {en: "Brushing teeth is a good habit.", zh: "刷牙是一個好習慣。"} },
+        { word: "routine", phonetic: "/ruːˈtiːn/", definition: "日常慣例", tip: "rout (路徑) + ine ➔ 每天走同樣的路 ➔ 例行公事。", example: {en: "My morning routine starts at 6 a.m.", zh: "我的早晨例行公事從六點開始。"} },
+        { word: "activity", phonetic: "/ækˈtɪvəti/", definition: "活動", tip: "active (活躍) + ity (名詞字尾) ➔ 活動。", example: {en: "Joining club activities is fun.", zh: "參加社團活動很有趣。"} }
+      ],
+      7: [], // 副本重整日
+      8: [
+        { word: "sleepy", phonetic: "/ˈsliːpi/", definition: "昏昏欲睡的", tip: "sleep (睡劇) + y ➔ 眼睛快張不開了 ➔ 昏昏欲睡的。", example: {en: "I felt sleepy during math class.", zh: "我在數學課時昏昏欲睡。"} },
+        { word: "suddenly", phonetic: "/ˈsʌdənli/", definition: "突然地", tip: "sudden (突然) + ly ➔ 晴天霹靂 ➔ 突然地。", example: {en: "Suddenly, the teacher asked me a question.", zh: "突然，老師問了我一個問題。"} },
+        { word: "classroom", phonetic: "/ˈklæsruːm/", definition: "教室", tip: "class (班級) + room (房間) ➔ 班級的房間 ➔ 教室。", example: {en: "Our classroom is cleaned every day.", zh: "我們的教室每天都打掃。"} },
+        { word: "shout", phonetic: "/ʃaʊt/", definition: "喊叫", tip: "諧音「少打」➔ 媽媽看到哥哥在打架，大聲「喊叫」：少打！", example: {en: "Do not shout in the library.", zh: "在圖書館不要大聲喊叫。"} },
+        { word: "notice", phonetic: "/ˈnoʊtɪs/", definition: "注意/察覺", tip: "not (筆記/標記) + ice ➔ 在冰塊上做個標記好讓大家「注意」。", example: {en: "Did you notice the new poster?", zh: "你有沒有注意到新的海報？"} }
+      ],
+      9: [
+        { word: "forget", phonetic: "/fərˈɡet/", definition: "忘記", tip: "for (為了) + get (得到) ➔ 為了得到新東西，所以「忘記」了舊東西！", example: {en: "Do not forget to do your homework.", zh: "不要忘記做作業。"} },
+        { word: "remember", phonetic: "/rɪˈmembər/", definition: "記得", tip: "re (再) + member (成員) ➔ 讓舊成員再次回到腦海 ➔ 記得。", example: {en: "I remember every word from yesterday.", zh: "我記得昨天學的每個單字。"} },
+        { word: "write", phonetic: "/raɪt/", definition: "寫", tip: "諧音「賴打」➔ 拿「賴打 (lighter)」在桌上刻字「寫」字。", example: {en: "Write the answer on the board.", zh: "把答案寫在黑板上。"} },
+        { word: "speak", phonetic: "/spiːk/", definition: "說/講話", tip: "sp (噴) + eak ➔ 講話時一直噴口水 ➔ 說。", example: {en: "Try to speak English every day.", zh: "每天都試著說英文。"} },
+        { word: "read", phonetic: "/riːd/", definition: "閱讀", tip: "諧音「熱度」➔ 讀書讀到滿腔「熱度」➔ 閱讀。", example: {en: "He reads for thirty minutes before bed.", zh: "他睡前讀書三十分鐘。"} }
+      ],
+      10: [
+        { word: "childhood", phonetic: "/ˈtʃaɪldhʊd/", definition: "童年", tip: "child (小孩) + hood (狀態/時期) ➔ 小孩的時期 ➔ 童年。", example: {en: "I have happy childhood memories.", zh: "我有快樂的童年回憶。"} },
+        { word: "toy", phonetic: "/tɔɪ/", definition: "玩具", tip: "諧音「淘」➔ 淘氣的小朋友最愛玩「玩具」。", example: {en: "She still has her favorite toy.", zh: "她還保留著最喜歡的玩具。"} },
+        { word: "park", phonetic: "/pɑːrk/", definition: "公園/停車", tip: "諧音「趴客」➔ 在公園草地上趴著休息的遊客 ➔ 公園。", example: {en: "We played in the park after school.", zh: "我們放學後在公園玩耍。"} },
+        { word: "playground", phonetic: "/ˈpleɪɡraʊnd/", definition: "遊樂場/操場", tip: "play (玩耍) + ground (地面) ➔ 玩耍的空地 ➔ 操場。", example: {en: "The playground is full of kids.", zh: "操場上擠滿了孩子。"} },
+        { word: "sandbox", phonetic: "/ˈsændbɑːks/", definition: "沙坑/沙箱", tip: "sand (沙子) + box (盒子) ➔ 裝沙的盒子 ➔ 沙坑。", example: {en: "The kids are building in the sandbox.", zh: "孩子們在沙坑裡建造東西。"} }
+      ],
+      11: [
+        { word: "arrive", phonetic: "/əˈraɪv/", definition: "抵達", tip: "ar (朝向) + rive (河岸) ➔ 船隻朝向河岸靠岸 ➔ 抵達。", example: {en: "I arrived at school on time.", zh: "我準時到達學校。"} },
+        { word: "already", phonetic: "/ɔːlˈredi/", definition: "已經", tip: "al (所有) + ready (準備好) ➔ 所有東西都已經準備好了 ➔ 已經。", example: {en: "He has already finished his lunch.", zh: "他已經吃完午餐了。"} },
+        { word: "miss", phonetic: "/mɪs/", definition: "錯過/想念", tip: "諧音「迷失」➔ 迷失了方向，結果「錯過」了末班車！", example: {en: "I missed the school bus this morning.", zh: "我今早錯過了校車。"} },
+        { word: "delay", phonetic: "/rɪˈleɪ/", definition: "延誤/延期", tip: "de (向下) + lay (放) ➔ 把事情往後放下 ➔ 延誤。", example: {en: "The bus was delayed by ten minutes.", zh: "巴士延誤了十分鐘。"} },
+        { word: "schedule", phonetic: "/ˈskedʒuːl/", definition: "日程表", tip: "sch (學校) + edule ➔ 學校發下來的課表 ➔ 日程表。", example: {en: "Check the schedule for today's classes.", zh: "查看今天的課表。"} }
+      ],
+      12: [
+        { word: "connect", phonetic: "/kəˈnekt/", definition: "連接/連線", tip: "con (共同) + nect (綁) ➔ 綁在一起 ➔ 連接。", example: {en: "I cannot connect to the school WiFi.", zh: "連不上學校的 WiFi。"} },
+        { word: "during", phonetic: "/ˈdʊrɪŋ/", definition: "在...期間", tip: "dur (持續) + ing ➔ 動作持續的整個過程 ➔ 在...期間。", example: {en: "No phones during class, please.", zh: "上課期間請不要使用手機。"} },
+        { word: "bell", phonetic: "/bel/", definition: "鐘聲/鈴鐺", tip: "諧音「被拉」➔ 鈴鐺「被拉」動就會響起「鐘聲」。", example: {en: "The bell rang and class began.", zh: "鈴聲一響，課程開始了。"} },
+        { word: "scene", phonetic: "/siːn/", definition: "場景/現場", tip: "諧音「戲」➔ 演戲時需要搭設特定的「場景」。", example: {en: "The scene outside the window is beautiful.", zh: "窗外的場景很美。"} },
+        { word: "happen", phonetic: "/ˈhæpən/", definition: "發生", tip: "hap (運氣) + pen (筆) ➔ 突然得到一支筆的幸運事情「發生」了。", example: {en: "What happened during the break?", zh: "休息時間發生了什麼事？"} }
+      ],
+      13: [
+        { word: "memory", phonetic: "/ˈmeməri/", definition: "記憶力/回憶", tip: "memo (備忘錄) + ry ➔ 用來寫備忘錄的大腦功能 ➔ 記憶。", example: {en: "This photo brings back happy memories.", zh: "這張照片喚起了快樂的回憶。"} },
+        { word: "trip", phonetic: "/trɪp/", definition: "旅行/絆倒", tip: "諧音「踩皮」➔ 旅行時踩到香蕉皮絆倒了 ➔ 旅行。", example: {en: "Our school trip was so much fun.", zh: "我們的校外旅行非常好玩。"} },
+        { word: "beach", phonetic: "/biːtʃ/", definition: "海灘", tip: "諧音「避暑」➔ 夏天去海灘是最好的「避暑」方法！", example: {en: "We played volleyball at the beach.", zh: "我們在海灘打排球。"} },
+        { word: "scenery", phonetic: "/ˈsiːnəri/", definition: "風景/景色", tip: "scene (場景) + ery (場所/名詞字尾) ➔ 大自然的景色。", example: {en: "The mountain scenery is breathtaking.", zh: "山間的風景令人嘆為觀止。"} },
+        { word: "experience", phonetic: "/ɪkˈspɪriəns/", definition: "經驗/體驗", tip: "ex (出) + peri (嘗試) + ence ➔ 親自去嘗試出來的智慧 ➔ 經驗。", example: {en: "Living abroad is a great experience.", zh: "在國外生活是一個很棒的體驗。"} }
+      ],
+      14: [], // 副本重整日
+      15: [
+        { word: "plan", phonetic: "/plæn/", definition: "計畫", tip: "諧音「安排」➔ 提早做「安排」和「計畫」！", example: {en: "Do you have any plans for summer?", zh: "你暑假有什麼計畫嗎？"} },
+        { word: "vacation", phonetic: "/veɪˈkeɪʃn/", definition: "假期", tip: "vac (空) + ation ➔ 把腦袋空出來好好休息 ➔ 假期。", example: {en: "I want to travel during vacation.", zh: "我想在假期去旅行。"} },
+        { word: "future", phonetic: "/ˈfjuːtʃər/", definition: "未來", tip: "fu (富) + ture (去) ➔ 去追尋富有生活的「未來」！", example: {en: "Work hard for a bright future.", zh: "努力為光明的未來打拼。"} },
+        { word: "prepare", phonetic: "/prɪˈper/", definition: "準備", tip: "pre (預先) + pare (削/整) ➔ 預先削好蘋果皮「準備」吃！", example: {en: "Prepare your bag the night before.", zh: "前一晚把書包準備好。"} },
+        { word: "decision", phonetic: "/dɪˈsɪʒn/", definition: "決定", tip: "de (下定) + cide (切斷) ➔ 下定決心切除退路 ➔ 決定。", example: {en: "It was a difficult decision to make.", zh: "這是個很難做的決定。"} }
+      ],
+      16: [
+        { word: "sleep", phonetic: "/sliːp/", definition: "睡覺", tip: "諧音「失力」➔ 睡著時全身「失力」➔ 睡覺。", example: {en: "I could not sleep before the trip.", zh: "旅行前一晚我睡不著。"} },
+        { word: "flight", phonetic: "/flaɪt/", definition: "航班/飛行", tip: "fly (飛) + ight (名詞字尾) ➔ 飛行的班次 ➔ 航班。", example: {en: "Our flight departs at 8 a.m.", zh: "我們的航班早上八點起飛。"} },
+        { word: "travel", phonetic: "/ˈtrævl/", definition: "旅行", tip: "諧音「穿過」➔ 穿過千山萬水去「旅行」。", example: {en: "I love to travel with my family.", zh: "我喜歡和家人一起旅行。"} },
+        { word: "specific", phonetic: "/spəˈsɪfɪk/", definition: "具體的/特定的", tip: "specify (說明) + ic ➔ 能明確指出來的 ➔ 具體的。", example: {en: "Be specific about what you want.", zh: "說清楚你想要什麼。"} },
+        { word: "state", phonetic: "/steɪt/", definition: "狀態/國家", tip: "諧音「事態」➔ 事情發展的「狀態」。", example: {en: "What state are you in right now?", zh: "你現在的狀態如何？"} }
+      ],
+      17: [
+        { word: "weather", phonetic: "/ˈweðər/", definition: "天氣", tip: "諧音「溫度」➔ 測量每天溫度的「天氣」。", example: {en: "What is the weather like today?", zh: "今天天氣如何？"} },
+        { word: "sunny", phonetic: "/ˈsʌni/", definition: "晴朗的", tip: "sun (太陽) + ny (形容詞字尾) ➔ 太陽高掛的 ➔ 晴朗的。", example: {en: "It is a sunny day for a picnic.", zh: "今天天氣晴朗，適合野餐。"} },
+        { word: "rainy", phonetic: "/ˈreɪni/", definition: "下雨的", tip: "rain (雨) + y (形容詞字尾) ➔ 下雨的。", example: {en: "Bring an umbrella on rainy days.", zh: "下雨天要帶雨傘。"} },
+        { word: "cancel", phonetic: "/ˈkænsl/", definition: "取消", tip: "can (能) + cel (刪) ➔ 把能做的刪掉 ➔ 取消。", example: {en: "The game was canceled because of rain.", zh: "比賽因為下雨而取消了。"} },
+        { word: "outdoor", phonetic: "/ˈaʊtdɔːr/", definition: "戶外的", tip: "out (外面) + door (門) ➔ 門外面的 ➔ 戶外的。", example: {en: "We enjoy outdoor activities on weekends.", zh: "我們週末喜歡戶外活動。"} }
+      ],
+      18: [
+        { word: "always", phonetic: "/ˈɔːlweɪz/", definition: "總是", tip: "all (所有) + ways (路/方法) ➔ 所有路走到底都一樣 ➔ 總是。", example: {en: "She always smiles at everyone.", zh: "她總是對每個人微笑。"} },
+        { word: "usually", phonetic: "/ˈjuːʒuəli/", definition: "通常", tip: "usual (通常的) + ly ➔ 照慣例 ➔ 通常。", example: {en: "I usually eat breakfast at home.", zh: "我通常在家吃早餐。"} },
+        { word: "seldom", phonetic: "/ˈseldəm/", definition: "很少/不常", tip: "諧音「誰的」➔ 誰的人影「很少」會出現在這荒野中？", example: {en: "He seldom stays up late.", zh: "他很少熬夜。"} },
+        { word: "behind", phonetic: "/bɪˈhaɪnd/", definition: "在...後面", tip: "be (在) + hind (後面/臀部) ➔ 在屁股後面 ➔ 在...後面。", example: {en: "He sat behind me in class.", zh: "他在班上坐在我後面。"} },
+        { word: "next to", phonetic: "/nekst tuː/", definition: "在...旁邊", tip: "next (下一個) ➔ 排隊下一個就是你旁邊那人 ➔ 旁邊。", example: {en: "Please sit next to your partner.", zh: "請坐在你的夥伴旁邊。"} }
+      ],
+      19: [
+        { word: "belong", phonetic: "/bɪˈlɔːŋ/", definition: "屬於", tip: "be (在) + long (長久) ➔ 在此長久安家 ➔ 屬於。", example: {en: "This book belongs to the library.", zh: "這本書是圖書館的。"} },
+        { word: "myself", phonetic: "/maɪˈself/", definition: "我自己", tip: "my (我的) + self (自己) ➔ 我自己。", example: {en: "I fixed the problem myself.", zh: "我自己解決了問題。"} },
+        { word: "owner", phonetic: "/ˈoʊnər/", definition: "物主/所有者", tip: "own (擁有) + er (人) ➔ 擁有東西的人 ➔ 物主。", example: {en: "The owner of this phone is my friend.", zh: "這支手機的主人是我朋友。"} },
+        { word: "whose", phonetic: "/huːz/", definition: "誰的", tip: "who (誰) + se ➔ 誰的。", example: {en: "Whose eraser is on the floor?", zh: "地上的橡皮擦是誰的？"} },
+        { word: "share", phonetic: "/ʃer/", definition: "分享/分攤", tip: "諧音「誰」➔ 這是「誰」分給我的大蘋果？ ➔ 分享。", example: {en: "Let us share the cookies equally.", zh: "我們把餅乾平均分享。"} }
+      ],
+      20: [
+        { word: "letter", phonetic: "/ˈletər/", definition: "信件/字母", tip: "let (讓) + ter ➔ 寫一封信「讓」收信人快樂 ➔ 信件。", example: {en: "She wrote a letter to her pen pal.", zh: "她寫了一封信給筆友。"} },
+        { word: "hope", phonetic: "/hoʊp/", definition: "希望", tip: "諧音「後補」➔ 雖然落榜，但心中存有「後補」上榜的「希望」。", example: {en: "I hope to win the English contest.", zh: "我希望能贏得英語競賽。"} },
+        { word: "wish", phonetic: "/wɪʃ/", definition: "祝願/願望", tip: "諧音「餵魚」➔ 對著池塘「餵魚」許下美好的「願望」。", example: {en: "I wish you good luck on the exam.", zh: "祝你考試好運。"} },
+        { word: "dream", phonetic: "/driːm/", definition: "夢想/做夢", tip: "諧音「追夢」➔ 人因「夢想」而偉大！", example: {en: "Her dream is to become a doctor.", zh: "她的夢想是成為一名醫生。"} },
+        { word: "commute", phonetic: "/kəˈmjuːt/", definition: "通勤", tip: "com (共同) + mute (改變) ➔ 大家共同改變位置到學校 ➔ 通勤。", example: {en: "My commute to school takes 20 minutes.", zh: "我上學通勤需要二十分鐘。"} }
+      ],
+      21: [], // 副本重整日
+      22: [
+        { word: "homework", phonetic: "/ˈhoʊmˌwɜːrk/", definition: "課後作業", tip: "home (家) + work (工作) ➔ 在家裡做的工作 ➔ 作業。", example: {en: "I finished my homework before dinner.", zh: "我在晚餐前完成了作業。"} },
+        { word: "sign", phonetic: "/saɪn/", definition: "簽名/標誌", tip: "諧音「曬」➔ 考卷考了一百分，趕快拿去「曬」給爸爸「簽名」！", example: {en: "Please sign your name on the paper.", zh: "請在紙上簽名。"} },
+        { word: "explain", phonetic: "/ɪkˈspleɪn/", definition: "解釋/說明", tip: "ex (出) + plain (清楚的) ➔ 講得清清楚楚 ➔ 解釋。", example: {en: "Can you explain that again, please?", zh: "可以請你再解釋一次嗎？"} },
+        { word: "receive", phonetic: "/rɪˈsiːv/", definition: "收到/接收", tip: "re (回) + ceive (拿) ➔ 拿回來 ➔ 收到。", example: {en: "I received a good score on the test.", zh: "我在測驗中得到了好成績。"} },
+        { word: "classroom", phonetic: "/ˈklæsruːm/", definition: "教室", tip: "class (班級) + room (房間) ➔ 班級的房間 ➔ 教室。", example: {en: "Our classroom is cleaned every day.", zh: "我們的教室每天都打掃。"} }
+      ]
+    };
+
+    // 42-day curriculum specifically updated for Junior High School Students
+    const daysData = [
+      // Week 1
+      {
+        day: 1,
+        title: "第 1 關：現在式大對決（上課囉！）",
+        focus: "現在進行式 vs. 現在簡單式 ── 教室現場狀態",
+        study: [
+          { title: "進行式 (Present Continuous) 魔法", desc: "表達當下「正在」發生的事情。公式：am / is / are + V-ing。", tip: "想像現在英文老師「正在」黑板前手舞足蹈的畫面（視覺），感受粉筆灰的味道（嗅覺）。" },
+          { title: "簡單式 (Present Simple) 規律", desc: "表達長期的習慣或不變的事實。常配 always, usually, every day。", tip: "想像你每天早上 7:30 都要打鐘進教室的無聊機械鐘聲（聽覺），這是長期的規律事實！" }
+        ],
+        lessonHtml: `
+          <p><strong>1. 現在進行式 (正在進行)</strong></p>
+          <p>國中會考必考！當我們想表達眼前「當下」正在發生的動作，就用這個時態：</p>
+          <p>例句：<code>Look! The teacher is dancing.</code> (看！老師正在跳舞。)</p>
+          
+          <p><strong>2. 現在簡單式 (習慣常態)</strong></p>
+          <p>如果這件事情是一直存在的事實、或者你的日常習慣，就用簡單式：</p>
+          <p>例句：<code>The sun rises in the east.</code> (太陽東升。客觀事實)</p>
+          <p>例句：<code>I go to school by bus every day.</code> (我每天搭公車上學。日常習慣)</p>
+          
+          <div class="magic-tip-block">
+            <strong>💡 魔法小提醒：</strong>不要把這兩個搞混囉！正在發生的用 V-ing，每天做的事用原形動詞（注意第三人稱單數加 s 喔！）。
+          </div>
+        `,
+        reviews: ["無複習任務。第一天加入冒險，請先專注輸入！"],
+        quiz: {
+          q: "“Listen! Someone ____ the piano in the music room.” 空格中應該填入哪一個才符合語境？",
+          options: [
+            "plays",
+            "is playing",
+            "played"
+          ],
+          correct: 1,
+          explanation: "句首的「Listen! (聽！)」是一個強烈的暗示，代表這個聲音在「當下正在發生」，所以必須使用現在進行式「is playing」。"
+        }
+      },
+      {
+        day: 2,
+        title: "第 2 關：漢堡夾起司！動詞片語大拆解",
+        focus: "Separable Phrasal Verbs ── 穿校服與脫校帽",
+        study: [
+          { title: "魔法漢堡代碼規則", desc: "當動詞片語的受詞是代名詞（it, them）時，一定要夾在動詞與介系詞中間。", tip: "漢堡麵包是動詞，底層麵包是介系詞，代名詞就是「起司片」，起司必須夾在漢堡中間！例如：put it on (穿上它)，不可寫 put on it。" }
+        ],
+        lessonHtml: `
+          <p><strong>1. 什麼是可分離動詞片語？</strong></p>
+          <p>在日常生活中，我們常說 <code>put on</code> (穿上), <code>take off</code> (脫下), <code>throw away</code> (扔掉)。這些由「動詞 + 介系詞」組成的片語就是主角。</p>
+          
+          <p><strong>2. 漢堡片語夾心規則：</strong></p>
+          <ul>
+            <li>如果受詞是<strong>普通名詞</strong>，放哪裡都可以：<br>
+              ➔ <code>Put on the uniform.</code> (OK)<br>
+              ➔ <code>Put the uniform on.</code> (OK)
+            </li>
+            <li>如果受詞是<strong>代名詞 (it / them)</strong>，一定要夾在中間（起司夾心）：<br>
+              ➔ <code>Put it on.</code> (對 ➔ 麵包-起司-麵包)<br>
+              ➔ <del>Put on it.</del> (錯！起司跑去漢堡外面了！)
+            </li>
+          </ul>
+        `,
+        reviews: ["Day 1 現在進行式與簡單式 (1日)"],
+        quiz: {
+          q: "上課鐘響了，老師對小明說： “Your hat is very big. Please ____.” 空格填入何者正確？",
+          options: [
+            "take off it",
+            "take it off",
+            "take off them"
+          ],
+          correct: 1,
+          explanation: "帽子是單數（your hat），所以代名詞用 it，並且必須包夾在動詞與介系詞中間，即「take it off」。"
+        }
+      },
+      {
+        day: 3,
+        title: "第 3 關：主詞與動詞的「主謂一致」契約",
+        focus: "Subject-Verb Agreement ── 誰是動詞的主人？",
+        study: [
+          { title: "第三人稱單數契約", desc: "當主詞是單數他/她/它 (He/She/It) 時，現在式動詞一定要加上 s 或 es。", tip: "想像動詞是一個愛吃糖的主人，遇到單數貴賓 (He/She/It) 就必須送上一顆糖果 (S) 才能契約成立！" }
+        ],
+        lessonHtml: `
+          <p><strong>1. 基礎加 S 規則</strong></p>
+          <p>在現在簡單式中，主詞如果是單數的第三人稱，動詞尾巴要加 -s 或 -es：</p>
+          <ul>
+            <li><code>He likes sports.</code> (他喜歡運動。)</li>
+            <li><code>She plays the violin.</code> (她拉小提琴。)</li>
+          </ul>
+          
+          <p><strong>2. 陷阱：長主詞的欺敵術</strong></p>
+          <p>國中考試最喜歡在主詞後面塞一堆介系詞片語來干擾你：</p>
+          <p>例句：<code>The girl with two dogs [is / are] my sister.</code></p>
+          <p>真正的主詞是 <code>The girl</code> (單數)，後面 <code>with two dogs</code> 只是裝飾品！所以動詞要用 <code>is</code>，不能被 dogs 騙去選 are 喔！</p>
+        `,
+        reviews: ["Day 2 漢堡片語夾心 (1日)", "Day 1 現在式大對決 (2日)"],
+        quiz: {
+          q: "“A box of apples ____ on the dining table.” 空格中應該填入哪一個？",
+          options: [
+            "is",
+            "are",
+            "be"
+          ],
+          correct: 0,
+          explanation: "真正的主詞是「A box (一個箱子)」，屬於單數，雖然後面有複數的 apples，但那只是修飾語，所以動詞仍用單數「is」。"
+        }
+      },
+      {
+        day: 4,
+        title: "第 4 關：情態動詞與校園許可令",
+        focus: "can, may, could ── 禮貌詢問與請求",
+        study: [
+          { title: "禮貌度溫度計", desc: " can (普通禮貌) ➔ could (更客氣) ➔ may (極度客氣/正式)。", tip: "向同學借筆可以用 Can I...?；向嚴肅的老師請假，就要用 May I...? 比較不會被拒絕喔！" }
+        ],
+        lessonHtml: `
+          <p><strong>1. 情態動詞後方必接「動詞原形」</strong></p>
+          <p>不論主詞是誰，後面加的情態動詞 (can, could, may) 之後，動詞一律回歸最原始的狀態，不加 s 也不加 ing。</p>
+          
+          <p><strong>2. 禮貌分級</strong></p>
+          <ul>
+            <li><code>Can I borrow your pencil?</code> (我可以借你的鉛筆嗎？➔ 同學之間用)</li>
+            <li><code>Could you help me with this question?</code> (能請你幫我一下這題嗎？➔ 比較客氣)</li>
+            <li><code>May I go to the restroom, Mr. Wang?</code> (王老師，我可以去洗手間嗎？➔ 對長輩、正式場合)</li>
+          </ul>
+        `,
+        reviews: ["Day 3 主謂一致契約 (1日)", "Day 2 漢堡片語夾心 (2日)"],
+        quiz: {
+          q: "在上課時，你想禮貌地向外籍英文老師詢問是否可以開窗戶，最得體的說法是？",
+          options: [
+            "Hey, open the window now.",
+            "Can you open window?",
+            "Excuse me, may I open the window, please?"
+          ],
+          correct: 2,
+          explanation: "對老師使用「Excuse me... may I... please?」最為得體有禮貌。"
+        }
+      },
+      {
+        day: 5,
+        title: "第 5 關：形容詞排序宮殿（我的書包）",
+        focus: "Adjective Order ── 如何一口氣疊加形容詞描述物品",
+        study: [
+          { title: "形容詞排序魔法順序", desc: "主觀意見 ➔ 大小 ➔ 形狀 ➔ 新舊 ➔ 顏色 ➔ 來源 ➔ 材質 ➔ 目的。", tip: "用校園書包來記：一個「漂亮的 (Opinion)」、「小小的 (Size)」、「圓形的 (Shape)」、「藍色 (Color)」書包。" }
+        ],
+        lessonHtml: `
+          <p><strong>1. 英文的形容詞是有特定順序的！</strong></p>
+          <p>中文說「一個藍色漂亮的小書包」很順口，但英文必須遵照大腦的語感次序：</p>
+          <p><code>Opinion (主觀感覺) ➔ Size (大小) ➔ Shape (形狀) ➔ Age (新舊) ➔ Color (顏色) ➔ Material (材質)</code></p>
+          
+          <p>例句：</p>
+          <ul>
+            <li><code>a beautiful (Opinion), small (Size), blue (Color) backpack</code></li>
+            <li><code>an expensive (Opinion), old (Age), wooden (Material) desk</code></li>
+          </ul>
+        `,
+        reviews: ["Day 4 校園許可情態動詞 (1日)", "Day 3 主詞動詞契約 (2日)", "Day 1 現在式大對決 (4日)"],
+        quiz: {
+          q: "以下哪一個形容詞排序是最符合英文母語者語感的？",
+          options: [
+            "a red nice small bag",
+            "a nice red small bag",
+            "a nice small red bag"
+          ],
+          correct: 2,
+          explanation: "照順序：Opinion (nice) > Size (small) > Color (red)，所以 nice small red bag 是唯一正確的。"
+        }
+      },
+      {
+        day: 6,
+        title: "第 6 關：現在式大總結（我的週末生活）",
+        focus: "現在簡單式與進行式的實戰寫作與應用",
+        study: [
+          { title: "週末作息生活流", desc: "整合 Week 1 所有概念，寫出並說出自己的週末一日行程。", tip: "自言自語法：在家裡邊走邊描述自己正在做的事「I am brushing my teeth. I usually wake up at 8 AM.」" }
+        ],
+        lessonHtml: `
+          <p><strong>現在式綜合應用卷軸</strong></p>
+          <p>試著讀讀看以下短文，並找出裡面混用了哪些現在式：</p>
+          <p><em>“Today is Sunday. I usually sleep in, but today I am waking up early. My mom is cooking in the kitchen. She always makes delicious breakfast for us.”</em></p>
+          <ul>
+            <li><code>usually sleep in</code> ➔ 簡單式（平時週末習慣）</li>
+            <li><code>am waking up</code> ➔ 進行式（「今天」此時的特別狀態）</li>
+            <li><code>is cooking</code> ➔ 進行式（媽媽當下正在做的事）</li>
+            <li><code>always makes</code> ➔ 簡單式（不變的媽媽愛心事實）</li>
+          </ul>
+        `,
+        reviews: ["Day 5 形容詞排序 (1日)", "Day 4 情態動詞 (2日)", "Day 2 漢堡片語夾心 (4日)"],
+        quiz: {
+          q: "短文 “My mother usually drives to work, but today she ____ the subway.” 空格應填？",
+          options: [
+            "takes",
+            "is taking",
+            "took"
+          ],
+          correct: 1,
+          explanation: "平時用簡單式（usually drives），但「今日（but today）」是特殊進行中的計畫，用進行式「is taking」最貼切。"
+        }
+      },
+      {
+        day: 7,
+        title: "第 7 關：【副本重整日】首週宮殿漫步與魔法石整理",
+        focus: "Week 1 記憶宮殿擦拭與總複習 (No New Input)",
+        study: [
+          { title: "擦拭大腦定位點", desc: "不輸入新內容。閉上眼睛，走過你設定的教室定位點（黑板、垃圾桶、講桌、窗戶），複習這一週的文法與口語。", tip: "對著鏡子，用英文向自己介紹這禮拜你學會了什麼魔法招式！" }
+        ],
+        lessonHtml: `
+          <h3>🌟 第 1 週通關成就解鎖！</h3>
+          <p>恭喜你堅持完第一週的修煉！今天是「無新課日」，請放鬆心情，只要做好以下兩件事：</p>
+          <ol>
+            <li>在腦海中像散步一樣，走過前 6 天你在教室裡擺放的單字與文法圖像。</li>
+            <li>點擊上方 **「記憶傳送陣 (Spaced Review)」**，把前幾天的卡片再翻看一遍，確認有沒有記憶模糊的地方。</li>
+          </ol>
+          <p>準備好就點擊右上方「⚔️ 擊敗今日副本」來升級吧！</p>
+        `,
+        reviews: ["Day 6 週末生活 (1日)", "Day 5 形容詞排序 (2日)", "Day 3 主謂一致契約 (4日)", "Day 1 現在式大對決 (7日)"],
+        quiz: {
+          q: "恭喜通關第一週！本週學到的「漢堡片語夾心規則」是說，當受詞是代名詞時，必須放在？",
+          options: [
+            "片語的最前面",
+            "動詞與介系詞中間",
+            "片語的最尾端"
+          ],
+          correct: 1,
+          explanation: "代名詞（如 it, them）在可分離動詞片語中一定要放在中間，也就是動詞與介系詞中間（例如：put it on）。"
+        }
+      },
+      
+      // Week 2
+      {
+        day: 8,
+        title: "第 8 關：過去式故事（上課打瞌睡！）",
+        focus: "過去簡單式 (Past Simple) vs. 過去進行式 (Past Continuous)",
+        study: [
+          { title: "過去進行式 (背景畫面)", desc: "表達過去某個時間「正在」進行的背景動作。公式：was / were + V-ing。", tip: "畫面想像：上課鐘響後，大家當時「正在」吵鬧、看漫畫的混亂教室背景。" },
+          { title: "過去簡單式 (主線事件)", desc: "在過去背景下，「突然發生」或已經結束的動作。", tip: "故事轉折：當大家正在吵鬧時（背景），老師「突然走進了」(stepped in) 教室（主事件）。" }
+        ],
+        lessonHtml: `
+          <p><strong>1. 過去式故事的黃金組合</strong></p>
+          <p>寫英文故事時，時態的分配決定了畫面的層次感：</p>
+          <ul>
+            <li><code>Past Continuous (過去進行式)</code>：交代現場的<strong>背景環境</strong>（像影片在背景播放）。<br>
+              ➔ 例：<em>I was sleeping in class...</em> (我當時正在課堂上呼呼大睡...)</li>
+            <li><code>Past Simple (過去簡單式)</code>：交代在背景中<strong>突然發生的主線動作</strong>（像特寫鏡頭）。<br>
+              ➔ 例：<em>...when the teacher threw a piece of chalk at me!</em> (...這時老師突然朝我丟了一根粉筆！)</li>
+          </ul>
+        `,
+        reviews: ["Day 7 首週重整複習 (1日)", "Day 6 週末生活 (2日)", "Day 4 情態動詞 (4日)", "Day 2 漢堡片語夾心 (7日)"],
+        quiz: {
+          q: "“While I ____ dinner, the doorbell suddenly rang.” 括弧中應填入？",
+          options: [
+            "cooked",
+            "was cooking",
+            "am cooking"
+          ],
+          correct: 1,
+          explanation: "做晚飯是持續中的過去背景動作（當時正在煮），門鈴響是突發事件，所以用過去進行式「was cooking」。"
+        }
+      },
+      {
+        day: 9,
+        title: "第 9 關：不規則動詞的變形咒語",
+        focus: "常用過去式不規則動詞記憶大挑戰",
+        study: [
+          { title: "三大變形公式", desc: "A-B-B 型 (buy-bought), A-B-A 型 (run-ran-run), A-B-C 型 (go-went-gone)。", tip: "諧音編碼：go-went-gone (狗-吻-槓)，想像「一隻小狗 (go) 跑去吻了 (went) 老闆的腳，結果被棍子槓 (gone) 出門」的搞笑畫面。" }
+        ],
+        lessonHtml: `
+          <p><strong>過去式不規則動詞大解密</strong></p>
+          <p>國中英文最容易扣分的就是不規則動詞的拼寫！請牢記以下高頻字：</p>
+          <ul>
+            <li><code>go ➔ went ➔ gone</code> (去)</li>
+            <li><code>buy ➔ bought ➔ bought</code> (買)</li>
+            <li><code>run ➔ ran ➔ run</code> (跑)</li>
+            <li><code>write ➔ wrote ➔ written</code> (寫)</li>
+          </ul>
+        `,
+        reviews: ["Day 8 過去式故事 (1日)", "Day 7 首週複習 (2日)", "Day 5 形容詞排序 (4日)", "Day 3 主謂一致 (7日)"],
+        quiz: {
+          q: "動詞 write (寫) 的過去式與過去分詞 (P.P.) 分別是？",
+          options: [
+            "writed / writed",
+            "wrote / written",
+            "wrote / wrote"
+          ],
+          correct: 1,
+          explanation: "write 是典型的不規則變化，過去式為 wrote，過去分詞為 written。"
+        }
+      },
+      {
+        day: 10,
+        title: "第 10 關：過去的習慣 used to 魔法",
+        focus: "used to + VR ── 過去常做但現在不做了",
+        study: [
+          { title: "used to 習慣魔法", desc: "表達過去有一段時間經常做、但現在已經停止的行為或狀態。", tip: "回憶童年：小時候常在公園玩泥沙，但現在長大了不玩了。I used to play in the sandbox." }
+        ],
+        lessonHtml: `
+          <p><strong>1. used to + 動詞原形 (過去習慣)</strong></p>
+          <p>例句：<code>I used to play video games every day.</code> (我以前每天玩電動 ── 暗示「我現在不玩了」)。</p>
+          
+          <p><strong>2. 容易混淆的雙胞胎：be used to + V-ing</strong></p>
+          <p>如果前面加了 be 動詞，意思會完全不同！代表「習慣於/適應了現在的某件事」：</p>
+          <p>例句：<code>I am used to getting up early.</code> (我已經習慣早起了 ── 現在的習慣)。</p>
+        `,
+        reviews: ["Day 9 不規則動詞 (1日)", "Day 8 過去式故事 (2日)", "Day 6 週末生活 (4日)", "Day 4 情態動詞 (7日)"],
+        quiz: {
+          q: "“I ____ eat candy, but now I care about my teeth.” 填入哪一個最能表達過去的習慣？",
+          options: [
+            "used to",
+            "am used to",
+            "use to"
+          ],
+          correct: 0,
+          explanation: "used to + 動詞原形（eat）代表過去習慣做但現在不做了。use to 是拼寫錯誤，am used to 後面必須接動名詞 eating。"
+        }
+      },
+      {
+        day: 11,
+        title: "第 11 關：時光倒流！過去完成式",
+        focus: "Past Perfect (had + P.P.) ── 過去的過去",
+        study: [
+          { title: "時空先後順序", desc: "當我們要描述兩個發生在過去的動作時，比較早發生的那個用過去完成式。", tip: "慘痛經驗：當我抵達公車站時（過去式 arrived），公車「早就已經」開走了 (had already left ➔ 過去完成式)。" }
+        ],
+        lessonHtml: `
+          <p><strong>1. 過去完成式 (had + P.P.) 的存在意義</strong></p>
+          <p>如果只是單純講過去發生的事情，用過去式即可。但如果你想跟人家強調「這兩件事誰先發生」，先發生的那件就要再退一格，變成過去完成式：</p>
+          
+          <p><strong>2. 經典考題畫面：</strong></p>
+          <p><em>“When I arrived at the cinema, the movie had already started.”</em></p>
+          <ul>
+            <li>動作 A：電影開始 ➔ 先發生 (had started)</li>
+            <li>動作 B：我抵達影院 ➔ 後發生 (arrived)</li>
+          </ul>
+        `,
+        reviews: ["Day 10 過去習慣 (1日)", "Day 9 不規則動詞 (2日)", "Day 7 首週複習 (4日)", "Day 5 形容詞排序 (7日)"],
+        quiz: {
+          q: "“She couldn't open the door because she ____ her key.” 括弧中應填入？",
+          options: [
+            "lost",
+            "has lost",
+            "had lost"
+          ],
+          correct: 2,
+          explanation: "打不開門（couldn't open）是過去式，而「弄丟鑰匙」是發生在打不開門之前（過去的過去），所以要用過去完成式「had lost」。"
+        }
+      },
+      {
+        day: 12,
+        title: "第 12 關：故事的骨架 ── 時間連接詞",
+        focus: "when, while, as soon as ── 故事節奏的掌控",
+        study: [
+          { title: "時間連接詞大點名", desc: "學習使用連接詞將兩個過去的句子組合在一起。", tip: "聯想：as soon as (一...就) 就像一拉開拉炮就碰一聲，動作發生極快！As soon as the bell rang, we ran out." }
+        ],
+        lessonHtml: `
+          <p><strong>1. 時間連接詞的配對</strong></p>
+          <ul>
+            <li><code>when</code>: 當某件事發生的那一刻（常接短暫動作的過去式）。</li>
+            <li><code>while</code>: 在某個動作持續進行的期間（常接進行式）。</li>
+            <li><code>as soon as</code>: 一...就（表達兩個動作幾乎緊接著發生）。</li>
+          </ul>
+          <p>例句：<code>As soon as the teacher walked in, the students stopped talking.</code> (老師一走進來，學生們立刻停止講話。)</p>
+        `,
+        reviews: ["Day 11 過去完成式 (1日)", "Day 10 過去習慣 (2日)", "Day 8 過去式故事 (4日)", "Day 6 週末生活 (7日)"],
+        quiz: {
+          q: "“____ we were walking home, it started to rain heavily.” 空格填入何者最順暢？",
+          options: [
+            "While",
+            "As soon as",
+            "Before"
+          ],
+          correct: 0,
+          explanation: "後面是持續進行的動作（were walking），所以使用連接詞「While (當...之時)」最合適。"
+        }
+      },
+      {
+        day: 13,
+        title: "第 13 關：過去式大總結（童年回憶旅行）",
+        focus: "結合過去簡單式、進行式與完成式的短文寫作",
+        study: [
+          { title: "童年回憶作文法", desc: "試著寫出或說出一篇描述童年最難忘旅行的簡短英文故事。", tip: "大聲朗讀：模擬向同學吹噓自己童年趣事的口氣，生動朗讀自己寫下的句子。" }
+        ],
+        lessonHtml: `
+          <p><strong>過去式故事綜合範本</strong></p>
+          <p>讀讀看這篇故事，觀察時態是怎麼搭配的：</p>
+          <p><em>“Last summer, my family went to Kenting. When we got to the beach, the sun had set already. While we were walking near the water, we saw beautiful stars in the sky.”</em></p>
+          <ul>
+            <li><code>went</code> ➔ 過去簡單式（交代主要行程）</li>
+            <li><code>had set</code> ➔ 過去完成式（在我們到海灘之前，太陽就「已經」下山了）</li>
+            <li><code>were walking</code> ➔ 過去進行式（散步是背景過程）</li>
+            <li><code>saw</code> ➔ 過去簡單式（在散步背景下突發的看見動作）</li>
+          </ul>
+        `,
+        reviews: ["Day 12 時間連接詞 (1日)", "Day 11 過去完成式 (2日)", "Day 9 不規則動詞 (4/7日)"],
+        quiz: {
+          q: "故事中「太陽在我們到達前就下山了」，下山動作使用 had set，主要原因是？",
+          options: [
+            "下山是個習慣",
+            "下山發生在抵達海灘（got to the beach）之前",
+            "下山是正在進行的動作"
+          ],
+          correct: 1,
+          explanation: "過去完成式 (had + P.P.) 的核心用法就是表達發生在另一個過去動作之前的「過去的過去」。"
+        }
+      },
+      {
+        day: 14,
+        title: "第 14 關：【副本重整日】雙週回顧與見習生勳章解鎖",
+        focus: "Week 2 過去式時態與故事大腦整合 (No New Input)",
+        study: [
+          { title: "雙週成就檢查表", desc: "全面溫習第 1 到 13 天的所有筆記，特別是過去式與不規則動詞拼寫。", tip: "給自己倒杯好喝的，恭喜你成功累積 14 天的學習連擊！" }
+        ],
+        lessonHtml: `
+          <h3>🎉 冒險見習生勳章解鎖！</h3>
+          <p>你已經成功度過了 14 天！這代表你的英語直覺肌肉已經開始生長了。</p>
+          <p><strong>今天的自我檢測任務：</strong></p>
+          <ul>
+            <li>走一遍你的第二個記憶宮殿。這禮拜你把「go-went-gone」狗吻槓的圖像擺在哪裡？現在去擦拭它一下，確認畫面還很搞笑、很鮮明。</li>
+            <li>做完下方的測驗，確認你對過去完成式（had done）與 used to 的觀念完全正確！</li>
+          </ul>
+        `,
+        reviews: ["Day 13 童年回顧 (1日)", "Day 12 連接詞 (2日)", "Day 10 過去習慣 (4日)", "Day 8 過去式故事 (7日)", "Day 1–7 週回顧 (14日)"],
+        quiz: {
+          q: "在過去式故事中，當我們要交代當時「正在下雨」的背景環境，應使用哪種時態？",
+          options: [
+            "過去簡單式 (It rained)",
+            "過去進行式 (It was raining)",
+            "過去完成式 (It had rained)"
+          ],
+          correct: 1,
+          explanation: "交代故事背景的持續狀態，使用過去進行式（was/were + V-ing）能讓讀者腦海中產生畫面感。"
+        }
+      },
+      {
+        day: 15,
+        title: "第 15 關：未來式兩強對決（暑假計畫）",
+        focus: "Future will vs. be going to ── 決心與跡象",
+        study: [
+          { title: "will 與 be going to 差別", desc: "will 表達當下立刻做的決定或個人猜測；be going to 表達有計畫的安排，或有跡象的預測。", tip: "看天空：天空黑黑的，代表「快要下雨了（有客觀跡象）」，要用 is going to rain！" }
+        ],
+        lessonHtml: `
+          <p><strong>1. will 表達當下臨時決定</strong></p>
+          <p>例句：<code>The phone is ringing. I will answer it.</code> (電話在響，我來接。➔ 當下決定)</p>
+          
+          <p><strong>2. be going to 表達已有計畫或客觀跡象</strong></p>
+          <p>例句：<code>I am going to study abroad next year.</code> (我明年打算出國讀書。➔ 已經計畫好)</p>
+          <p>例句：<code>Look at the black clouds! It is going to rain.</code> (看那些黑雲！要下雨了。➔ 眼前有明確跡象)</p>
+        `,
+        reviews: ["Day 14 雙週回顧 (1日)", "Day 13 童年回顧 (2日)", "Day 11 過去完成式 (4日)", "Day 9 不規則動詞 (7日)"],
+        quiz: {
+          q: "看到同學書包拉鍊開了，你當下決定過去幫他，你應該說？",
+          options: [
+            "I am going to help you.",
+            "I will help you.",
+            "I help you."
+          ],
+          correct: 1,
+          explanation: "當下做出的決定或主動幫忙，英文習慣使用情態助動詞「will」。"
+        }
+      },
+      {
+        day: 16,
+        title: "第 16 關：未來進行式（明天這時間我在打電動）",
+        focus: "Future Continuous (will be + V-ing) ── 未來特定時間點正在做的事",
+        study: [
+          { title: "未來進行式魔法", desc: "表達未來某個具體時間，你「到時候正在」進行的動作。", tip: "期待週末：想像星期六下午兩點，你「到時候正在」游泳池裡玩水的消暑畫面。" }
+        ],
+        lessonHtml: `
+          <p><strong>未來進行式 (will be + V-ing)</strong></p>
+          <p>例句：<code>Don't call me at 10 PM. I will be sleeping.</code> (晚上10點別打給我，我那時候正在睡覺。)</p>
+          <p>例句：<code>This time tomorrow, we will be flying to Japan.</code> (明天這個時候，我們正在飛往日本的飛機上。)</p>
+        `,
+        reviews: ["Day 15 未來式對決 (1日)", "Day 14 雙週回顧 (2日)", "Day 12 連接詞 (4日)", "Day 10 過去習慣 (7日)"],
+        quiz: {
+          q: "“At 3:00 PM tomorrow, students ____ their science test.” 填入何者最適當？",
+          options: [
+            "will write",
+            "will be writing",
+            "are writing"
+          ],
+          correct: 1,
+          explanation: "明天下午三點是一個「未來的具體時間點」，強調當時正在進行的動作，使用未來進行式「will be writing」。"
+        }
+      },
+      {
+        day: 17,
+        title: "第 17 關：如果明天晴天 ── 條件句的時態魔法",
+        focus: "First Conditional ── 條件子句用現在式代替未來式",
+        study: [
+          { title: "條件句時態代換律", desc: "在 if (如果) 或 when (當...) 引導的條件子句中，不能用未來式，一律用現在式代替！", tip: "口訣：如果（if）魔王來了，請把未來式（will）藏起來，換成現在簡單式迎戰！" }
+        ],
+        lessonHtml: `
+          <p><strong>國中會考超高頻考點：條件句時態</strong></p>
+          <p>雖然事情是發生 in 「未來」，但在 <code>if</code> 引導的副詞子句中，英文習慣用<strong>現在式</strong>來代表未來：</p>
+          <p>例句：<code>If it rains tomorrow, we will stay at home.</code> (如果明天下雨，我們會待在家裡。)</p>
+          <ul>
+            <li><code>if it rains</code> ➔ 雖然是明天，但用現在式 rains！</li>
+            <li><code>we will stay</code> ➔ 主句依然可以用未來式 will stay。</li>
+          </ul>
+        `,
+        reviews: ["Day 16 未來進行式 (1日)", "Day 15 未來式對決 (2日)", "Day 13 過去式總結 (4日)", "Day 11 過去完成式 (7日)"],
+        quiz: {
+          q: "“If she ____ the exam next week, she will be very happy.” 空格填入？",
+          options: [
+            "passes",
+            "will pass",
+            "passed"
+          ],
+          correct: 0,
+          explanation: "在 if 引導的條件句中，即使是下週（next week），也要用現在簡單式（passes）來代替未來式。"
+        }
+      },
+      {
+        day: 18,
+        title: "第 18 關：頻率副詞與位置副詞（怪獸在哪裡）",
+        focus: "always, usually, behind, next to ── 精確定位動作與物品",
+        study: [
+          { title: "頻率副詞的位置", desc: "be動詞/助動詞之後，一般動詞之前。", tip: "口訣：be後動前！I am always happy. I always go to school." }
+        ],
+        lessonHtml: `
+          <p><strong>1. 頻率副詞位置 (be後動前)</strong></p>
+          <ul>
+            <li><code>be 動詞之後</code>: <em>He is <strong>always</strong> late.</em></li>
+            <li><code>一般動詞之前</code>: <em>We <strong>usually</strong> play basketball.</em></li>
+          </ul>
+          <p><strong>2. 位置副詞 (介系詞)</strong></p>
+          <ul>
+            <li><code>next to</code>: 在...旁邊</li>
+            <li><code>behind</code>: 在...後面</li>
+            <li><code>in front of</code>: 在...前面</li>
+          </ul>
+        `,
+        reviews: ["Day 17 條件句 (1日)", "Day 16 未來進行式 (2日)", "Day 14 雙週回顧 (4日)", "Day 12 連接詞 (7日)"],
+        quiz: {
+          q: "以下句子中，頻率副詞 always 的位置哪一個是正確的？",
+          options: [
+            "He always is late for class.",
+            "He is always late for class.",
+            "He is late always for class."
+          ],
+          correct: 1,
+          explanation: "頻率副詞位置是「be動詞之後」，所以 is always 是正確的。"
+        }
+      },
+      {
+        day: 19,
+        title: "第 19 關：代名詞大亂鬥（這是我的還是你的）",
+        focus: "I, me, my, mine, myself ── 主格、受格、所有格與反身代名詞",
+        study: [
+          { title: "代名詞表格大通關", desc: "區分所有格（my + 名詞）與所有格代名詞（mine = 不需要加名詞）。", tip: "我的書包是 my bag，或者直接說 mine。不要說成 my one 喔！" }
+        ],
+        lessonHtml: `
+          <p><strong>代名詞變形表</strong></p>
+          <table border="1" cellpadding="5" style="border-collapse:collapse; margin-bottom:15px; width:100%;">
+            <tr bgcolor="var(--primary-light)">
+              <th>主格</th>
+              <th>受格</th>
+              <th>所有格</th>
+              <th>所有代名詞</th>
+              <th>反身代名詞</th>
+            </tr>
+            <tr>
+              <td>I (我)</td>
+              <td>me</td>
+              <td>my</td>
+              <td>mine</td>
+              <td>myself</td>
+            </tr>
+            <tr>
+              <td>You (你)</td>
+              <td>you</td>
+              <td>your</td>
+              <td>yours</td>
+              <td>yourself</td>
+            </tr>
+            <tr>
+              <td>He (他)</td>
+              <td>him</td>
+              <td>his</td>
+              <td>his</td>
+              <td>himself</td>
+            </tr>
+          </table>
+          <p>例句：<code>This is my book. That one is yours.</code> (這是我的書，那本是你的。yours = your book)</p>
+        `,
+        reviews: ["Day 19 代名詞 (1日)", "Day 18 頻率副詞 (2日)", "Day 15 未來式對決 (4日)", "Day 13 過去式總結 (7日)"],
+        quiz: {
+          q: "“Whose pencil is this? Oh, it is ____.” 空格應填？",
+          options: [
+            "my",
+            "me",
+            "mine"
+          ],
+          correct: 2,
+          explanation: "後面沒有名詞，所以要用所有格代名詞「mine (我的東西)」，相當於 my pencil。"
+        }
+      },
+      {
+        day: 20,
+        title: "第 20 關：未來式大總結（寫信給未來的自己）",
+        focus: "未來時間與計劃的綜合英文寫作實戰",
+        study: [
+          { title: "時空膠囊寫作法", desc: "寫下並大聲朗讀自己對未來（三年後）高中生活的期待與預言。", tip: "大聲許願：想像三年後的自己，用自信的語氣大聲說「I will be a high school student!」" }
+        ],
+        lessonHtml: `
+          <p><strong>未來式時空膠囊信件範本</strong></p>
+          <p><em>“Dear Future Me, in three years, I will be studying in high school. If I pass the exam, I will celebrate with my friends. I am going to buy a new bicycle next month to prepare for commuting。”</em></p>
+          <ul>
+            <li><code>will be studying</code> ➔ 未來進行式（預言那時正在發生的狀態）</li>
+            <li><code>If I pass</code> ➔ 條件句（if 後用現在式 pass 代替未來式）</li>
+            <li><code>am going to buy</code> ➔ 計劃性未來（已經決定要買腳踏車了）</li>
+          </ul>
+        `,
+        reviews: ["Day 19 代名詞 (1日)", "Day 18 頻率副詞 (2日)", "Day 16 未來進行式 (4/7日)"],
+        quiz: {
+          q: "信中 “If I pass the exam, I will celebrate.” 這句 if 後方動詞 pass 用現在式的原因是？",
+          options: [
+            "因為事件發生在過去",
+            "因為 if 條件子句中，現在式代替未來式",
+            "因為主詞是 I"
+          ],
+          correct: 1,
+          explanation: "在 if 引導的條件副詞子句中，強制使用現在式代替未來式，這是國中會考年年必考的文法鐵律。"
+        }
+      },
+      {
+        day: 21,
+        title: "第 21 關：【副本重整日】第三週宮殿漫步與魔法石整理",
+        focus: "Week 3 未來式與代名詞系統複習 (No New Input)",
+        study: [
+          { title: "記憶宮殿第三層走讀", desc: "複習第 15 到 20 天的未來式變化，在腦中為「will」與「be going to」設計對比徽章。", tip: "泡杯熱牛奶，恭喜自己已經完成 42 天冒險進度的一半囉！" }
+        ],
+        lessonHtml: `
+          <h3>🌟 第 3 週半程里程碑達成！</h3>
+          <p>你已經完成 21 天了！這是一個值得慶祝的進度。今天一樣沒有新內容：</p>
+          <ol>
+            <li>走走你的房間或教室定位點，確認本週的代名詞變形表與未來式 will 的圖像是否牢固。</li>
+            <li>點擊上方 **「記憶傳送陣 (Spaced Review)」**，複習前幾天累積的所有語法記憶卡。</li>
+          </ol>
+        `,
+        reviews: ["Day 20 未來信件 (1日)", "Day 19 代名詞 (2日)", "Day 17 條件句 (4日)", "Day 15 未來式 (7日)", "Day 8-14 總複習 (14日)"],
+        quiz: {
+          q: "本週最核心的會考陷阱「條件句 if it rains tomorrow」中，rains 使用現在式的主要原因是？",
+          options: [
+            "因為下雨是個日常習慣",
+            "因為 if 副詞子句中要用現在簡單式代替未來式",
+            "因為 rains 是第三人稱單數"
+          ],
+          correct: 1,
+          explanation: "If / when 引導的條件或時間子句中，以現在簡單式代替未來式，是本週最需要固化的直覺。"
+        }
+      },
+      {
+        day: 22,
+        title: "第 22 關：被動語態魔法（聯絡簿被簽名了）",
+        focus: "Passive Voice (be + P.P.) ── 動作接受者的視角",
+        study: [
+          { title: "被動語態基本公式", desc: "當主詞不是做動作的人，而是「被」做動作。公式：主詞 + be動詞 + P.P.。", tip: "生活情境：聯想「我的聯絡簿被爸爸簽名了」。My homework was signed by dad." }
+        ],
+        lessonHtml: `
+          <p><strong>1. 被動語態 (be + P.P.) 核心觀念</strong></p>
+          <p>例句：<code>The homework was done by Jack.</code> (功課是被傑克寫完的。)</p>
+          <p>例句：<code>English is spoken all over the world.</code> (英語在全世界被廣泛使用。)</p>
+          <div class="magic-tip-block">
+            <strong>💡 魔法小提醒：</strong>被動語態的 be 動詞會隨著「時間」與「主詞單複數」改變（is, are, was, were），後面一定要接過去分詞 (P.P.) 喔！
+          </div>
+        `,
+        reviews: ["Day 21 半程回顧 (1日)"],
+        quiz: {
+          q: "“Our classroom ____ every afternoon by the students.” 空格應填？",
+          options: [
+            "cleans",
+            "is cleaned",
+            "was cleaned"
+          ],
+          correct: 1,
+          explanation: "教室是被清掃的對象，且時間是「every afternoon (每天下午)」代表現在常態事實，故用現在被動語態「is cleaned」。"
+        }
+      }
+    ];
+
+    const remainingDaysFocus = [
+      { day: 23, title: "第 23 關：動詞後面加什麼？to V 還是 V-ing", focus: "Infinitives vs. Gerunds (want to vs. enjoy V-ing)", q: "“I enjoy ____ books in the library.”", opts: ["to read", "reading", "read"], ans: 1, exp: "enjoy 之後只接動名詞 (V-ing) 作為受詞。",
+        vocab: [
+          { word: "enjoy", phonetic: "/ɪnˈdʒɔɪ/", definition: "享受/喜愛", tip: "en (使) + joy (快樂) ➔ 使自己感到快樂 ➔ 享受。", example: {en: "I enjoy reading comic books.", zh: "我喜歡讀漫畫書。"} },
+          { word: "library", phonetic: "/ˈlaɪbreri/", definition: "圖書館", tip: "liber (書) + ary (場所) ➔ 收藏書本的場所 ➔ 圖書館。", example: {en: "Let us meet at the school library.", zh: "我們在學校圖書館見面吧。"} },
+          { word: "hobby", phonetic: "/ˈhɑːbi/", definition: "業餘愛好", tip: "諧音「哈比」➔ 哈比人的「業餘愛好」是種花。", example: {en: "My hobby is playing the guitar.", zh: "我的愛好是彈吉他。"} },
+          { word: "finish", phonetic: "/ˈfɪnɪʃ/", definition: "完成/結束", tip: "fin (結束) + ish ➔ 跑到終點線 ➔ 完成。", example: {en: "Did you finish the chapter yet?", zh: "你讀完那一章了嗎？"} },
+          { word: "practice", phonetic: "/ˈpræktɪs/", definition: "練習/實踐", tip: "prac (做) + tice ➔ 一直做同件事 ➔ 練習。", example: {en: "Practice makes perfect.", zh: "熟能生巧。"} }
+        ],
+        study: [
+          { title: "to + VR (動詞不定詞)", desc: "表示企圖、未來想做的事。常搭配 want, decide, hope, plan 等。", tip: "例：I want to study English." },
+          { title: "V-ing (動名詞)", desc: "表示享受過程、持續中的行為。常搭配 enjoy, finish, practice, keep 等。", tip: "例：I enjoy reading books." }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 Raymond Murphy 《English Grammar in Use》)</strong></p>
+          <p>在英文中，當兩個動詞連在一起時，第二個動詞要變身！主要有兩種變身方式：</p>
+          <ul>
+            <li><code>to + VR</code> (動詞不定詞)：表示一種意圖、未來想做的事。<br>
+              ➔ 常搭配動詞：<em>want, decide, hope, plan, promise</em>。<br>
+              ➔ 例：<em>I want <strong>to read</strong> a comic book.</em></li>
+            <li><code>V-ing</code> (動名詞)：表示享受過程、或已經在做的事。<br>
+              ➔ 常搭配動詞：<em>enjoy, finish, practice, keep, avoid</em>。<br>
+              ➔ 例：<em>I enjoy <strong>reading</strong> books in the library.</em></li>
+          </ul>
+        `
+      },
+      { day: 24, title: "第 24 關：誰比較強？形容詞比較級", focus: "Comparatives & Superlatives (er, more, est)", q: "“An elephant is ____ than a horse.”", opts: ["big", "bigger", "more big"], ans: 1, exp: "單音節形容詞 big 的比較級要重複字尾加 er，即 bigger。",
+        vocab: [
+          { word: "elephant", phonetic: "/ˈelɪfənt/", definition: "大象", tip: "聯想：龐然大物。", example: {en: "An elephant is bigger than a horse.", zh: "大象比馬大。"} },
+          { word: "heavy", phonetic: "/ˈhevi/", definition: "重的", tip: "諧音「黑啤酒」➔ 黑啤酒很重。", example: {en: "This box is too heavy to carry.", zh: "這個箱子太重了，搬不動。"} },
+          { word: "bigger", phonetic: "/ˈbɪɡər/", definition: "較大的", tip: "big 的比較級。", example: {en: "My room is bigger than yours.", zh: "我的房間比你的大。"} },
+          { word: "tall", phonetic: "/tɔːl/", definition: "高的", tip: "長得高大的。", example: {en: "He is the tallest in our class.", zh: "他是我們班上最高的。"} },
+          { word: "short", phonetic: "/ʃɔːrt/", definition: "矮的/短的", tip: "諧音「勺子」➔ 矮矮小小的勺子。", example: {en: "The short girl sits in the front row.", zh: "那個矮小的女生坐在前排。"} }
+        ],
+        study: [
+          { title: "單音節形容詞比較級", desc: "直接加 -er (如 taller, heavier)。", tip: "若為子音+短母音+子音，需重複字尾 (如 bigger)。" },
+          { title: "多音節形容詞比較級", desc: "前面加 more (如 more beautiful)。", tip: "用 more 表達「更...的」狀態。" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《English for Everyone Level 2》)</strong></p>
+          <p>當我們要比較兩樣東西時，要使用形容詞比較級。規則如下：</p>
+          <ul>
+            <li><strong>單音節短字</strong>：直接加 <code>-er</code> (如 big ➔ bigger, tall ➔ taller, heavy ➔ heavier)。<br>
+              ➔ 例：<em>An elephant is <strong>bigger</strong> than a horse.</em></li>
+            <li><strong>三音節以上長字</strong>：在前面加上 <code>more</code> (如 beautiful ➔ more beautiful, expensive ➔ more expensive)。<br>
+              ➔ 例：<em>This magic hat is <strong>more expensive</strong> than that belt.</em></li>
+          </ul>
+        `
+      },
+      { day: 25, title: "第 25 關：拉長你的句子！關係子句", focus: "Relative Clauses (who, which, that)", q: "“I like the girl ____ has long hair.”", opts: ["who", "which", "whose"], ans: 0, exp: "先行詞是人 (the girl)，關係代名詞在子句中作主格，應填入 who。",
+        vocab: [
+          { word: "relation", phonetic: "/rɪˈleɪʃn/", definition: "關係", tip: "relative 的親戚關係。", example: {en: "What is your relation to him?", zh: "你和他是什麼關係？"} },
+          { word: "hair", phonetic: "/her/", definition: "頭髮", tip: "諧音「黑耳」➔ 頭髮蓋住黑耳朵。", example: {en: "She has long, black hair.", zh: "她有一頭長黑髮。"} },
+          { word: "smart", phonetic: "/smɑːrt/", definition: "聰明的", tip: "音似「司馬特」➔ 司馬光砸缸，很聰明！", example: {en: "He is smart and works hard.", zh: "他聰明又努力。"} },
+          { word: "kind", phonetic: "/kaɪnd/", definition: "善良的/種類", tip: "主動敞開心門，待人「善良的」。", example: {en: "She is kind to everyone around her.", zh: "她對周圍的每個人都很善良。"} },
+          { word: "girl", phonetic: "/ɡɜːrl/", definition: "女孩", tip: "女學生。", example: {en: "The girl next door loves music.", zh: "鄰居女孩很喜歡音樂。"} }
+        ],
+        study: [
+          { title: "人稱關係代名詞 (who/that)", desc: "當先行詞是「人」時，子句中使用 who 或 that 來引導關係子句。", tip: "例：the boy who is running." },
+          { title: "物稱關係代名詞 (which/that)", desc: "當先行詞是「事物」時，子句中使用 which 或 that 來引導。", tip: "例：the car which is red." }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《英文文法有一套》)</strong></p>
+          <p>關係子句就像是一個「大形容詞」，用來補充說明前面的名詞（先行詞）：</p>
+          <ul>
+            <li>如果補充說明的對象是<strong>人</strong>：使用關係代名詞 <code>who</code> 或 <code>that</code>。<br>
+              ➔ 例：<em>I like the girl <strong>who</strong> has long hair.</em> (我喜歡那個留著長髮的女孩。)</li>
+            <li>如果補充說明的對象是<strong>事物</strong>：使用關係代名詞 <code>which</code> 或 <code>that</code>。<br>
+              ➔ 例：<em>This is the book <strong>which</strong> has funny pictures.</em></li>
+          </ul>
+        `
+      },
+      { day: 26, title: "第 26 關：101萬用動詞之首 ── GET 的百搭術", focus: "阿部一《讓英文瞬間變強的101個動詞》：GET 的多重狀態轉化", q: "“The weather is ____ cold. We should wear coats.”", opts: ["get", "getting", "got"], ans: 1, exp: "正在變冷用進行式 getting，get 後面加形容詞 cold 表示「狀態的轉變」。",
+        vocab: [
+          { word: "get", phonetic: "/ɡet/", definition: "變得/獲得", tip: "動作轉化狀態的核心詞。", example: {en: "I get tired after a long run.", zh: "跑完長跑後我感到疲倦。"} },
+          { word: "become", phonetic: "/bɪˈkʌm/", definition: "成為/變得", tip: "be (是) + come (來) ➔ 變成了。", example: {en: "She wants to become an engineer.", zh: "她想成為一名工程師。"} },
+          { word: "angry", phonetic: "/ˈæŋɡri/", definition: "生氣的", tip: "音似「按鈴」➔ 生氣地一直按電鈴。", example: {en: "Do not get angry so easily.", zh: "不要那麼容易生氣。"} },
+          { word: "tired", phonetic: "/ˈtaɪərd/", definition: "疲倦的", tip: "諧音「太餓」➔ 太餓了所以非常「疲倦的」。", example: {en: "I am tired after studying all day.", zh: "讀了一整天書，我累了。"} },
+          { word: "dark", phonetic: "/dɑːrk/", definition: "黑暗的", tip: "諧音「大口」➔ 黑暗中大口呼吸空氣。", example: {en: "It gets dark early in winter.", zh: "冬天天色很快就暗了。"} }
+        ],
+        study: [
+          { title: "狀態轉化 (變得...)", desc: "get + 形容詞表示狀態的改變，例如 get angry (生氣), get tired (累了)。", tip: "想像：一個小綠人突然變紅，就是 get angry！" },
+          { title: "獲得與理解 (懂得...)", desc: "get it 常用來表示「我懂了」或「我拿到了」。", tip: "口語常講：I got it! (我懂了！)" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《讓英文瞬間變強的101個動詞》)</strong></p>
+          <p>在英文中，不需要背幾千個生硬單字，靈活運用 <code>get</code> 就能表達無數意思！<code>get</code> 的核心概念是<strong>「獲得」</strong>與<strong>「狀態的改變」</strong>：</p>
+          <ul>
+            <li><strong>表達「變得...」（狀態改變）</strong>：<br>
+              ➔ <em>It is getting dark.</em> (天色漸漸變暗了。)<br>
+              ➔ <em>He got angry.</em> (他生氣了。從不生氣變成生氣)</li>
+            <li><strong>表達「理解、懂了」</strong>：<br>
+              ➔ <em>Oh, I get it now!</em> (噢，我現在懂了！)</li>
+            <li><strong>表達「到達」</strong>：<br>
+              ➔ <em>When will we get home?</em> (我們什麼時候會到家？)</li>
+          </ul>
+        `
+      },
+      { day: 27, title: "第 27 關：101萬用動詞之二 ── TAKE 的時間與動作魔術", focus: "阿部一《讓英文瞬間變強的101個動詞》：TAKE 的承載與花費時間", q: "“It ____ us 30 minutes to clean the classroom yesterday.”", opts: ["took", "takes", "taking"], ans: 0, exp: "昨天花費了時間，時間是過去式，所以使用 take 的過去式「took」。",
+        vocab: [
+          { word: "take", phonetic: "/teɪk/", definition: "拿走/花費(時間)", tip: "手拿物品拿走的核心動詞。", example: {en: "It takes me 30 minutes to go to school.", zh: "我上學需要三十分鐘。"} },
+          { word: "shower", phonetic: "/ˈʃaʊər/", definition: "淋浴", tip: "諧音「沙雨」➔ 沖熱水澡像落沙雨。", example: {en: "I take a shower every morning.", zh: "我每天早上都洗澡。"} },
+          { word: "taxi", phonetic: "/ˈtæksi/", definition: "計程車", tip: "計程車。", example: {en: "We took a taxi to the station.", zh: "我們搭計程車去車站。"} },
+          { word: "minute", phonetic: "/ˈmɪnɪt/", definition: "分鐘", tip: "時間的分鐘。", example: {en: "Wait a minute, I will be right back.", zh: "等一下，我馬上回來。"} },
+          { word: "spend", phonetic: "/spend/", definition: "花費(金錢/時間)", tip: "諧音「死拼」➔ 努力死拼賺錢花費。", example: {en: "I spend two hours on homework daily.", zh: "我每天花兩小時做作業。"} }
+        ],
+        study: [
+          { title: "花費時間", desc: "It takes + 人 + 時間 + to V。例如：It takes me 10 minutes to walk to school.", tip: "口訣：It takes time (需要時間)。" },
+          { title: "搭乘交通工具", desc: "take a bus (搭公車), take a train (搭火車)。", tip: "想像：把公車「拿過來」騎上去 ➔ 搭乘。" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《讓英文瞬間變強的101個動詞》)</strong></p>
+          <p><code>take</code> 的核心概念是<strong>「用手去拿、取走、承擔」</strong>，在國中會考與多益普及中，它有兩個黃金用法：</p>
+          <ul>
+            <li><strong>公式：It takes (time) to do something.</strong> (花費時間做某事)<br>
+              ➔ <em>It takes 20 minutes to study vocabulary.</em> (記單字要花二十分鐘。)<br>
+              ➔ <em>It took me two hours to do my homework.</em> (寫作業花了我兩個小時。)</li>
+            <li><strong>表達「搭乘/使用」</strong>：<br>
+              ➔ <em>Let's take a taxi.</em> (我們搭計程車吧。)<br>
+              ➔ <em>take a shower</em> (洗澡) / <em>take a test</em> (參加考試)</li>
+          </ul>
+        `
+      },
+      { day: 28, title: "第 28 關：【副本重整日】第四週文法與核心動詞複習", focus: "Week 4 關係子句與萬用動詞 (No New Input)", q: "“關於 make / let 等使役動詞，後面受詞接的動詞應該用哪種形式？”", opts: ["to + VR (不定詞)", "V-ing (動名詞)", "VR (原形動詞)"], ans: 2, exp: "使役動詞後面接受詞後，必須接原形動詞（VR）表達命令或強迫。", vocab: [] },
+      
+      // Week 5 - Speak English Idioms
+      { day: 29, title: "第 29 關：Speak English! Bob 在學校的慘烈一天", focus: "Amy Gillett 《Speak English Like an American》：學習常用片語", q: "“Before the English exam tomorrow, I need to ____.”", opts: ["hit the books", "lose my cool", "go Dutch"], ans: 0, exp: "考試前需要「拼命讀書」，口語說法是 hit the books。",
+        vocab: [
+          { word: "fail", phonetic: "/feɪl/", definition: "不及格/失敗", tip: "不及格。", example: {en: "Do not give up even if you fail.", zh: "就算失敗也不要放棄。"} },
+          { word: "chalk", phonetic: "/tʃɔːk/", definition: "粉筆", tip: "黑板粉筆。", example: {en: "The teacher wrote with chalk.", zh: "老師用粉筆寫字。"} },
+          { word: "exam", phonetic: "/ɪɡˈzæm/", definition: "考試", tip: "學校的會考或考試。", example: {en: "The English exam is next Monday.", zh: "英文考試在下週一。"} },
+          { word: "throw", phonetic: "/θroʊ/", definition: "丟/扔", tip: "諧音「收肉」➔ 把肉往外「扔」出去收起來。", example: {en: "Please throw your trash in the bin.", zh: "請把垃圾扔進垃圾桶。"} },
+          { word: "pass", phonetic: "/pæs/", definition: "通過/及格", tip: "通過考試。", example: {en: "I studied hard and passed the test.", zh: "我努力用功，通過了考試。"} }
+        ],
+        study: [
+          { title: "Hit the books", desc: "意為「拼命讀書/準備考試」，並非打書本。", tip: "畫面：用頭去撞書本 ➔ 拼命讀書！" },
+          { title: "Lose one's cool", desc: "意為「失去冷靜/發脾氣」。", tip: "想像：把冷氣弄丟了 ➔ 失去冷靜、生氣。" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法情境對話 (改編自 《Speak English Like an American》)</strong></p>
+          <p>Bob 的英文考試只考了 59 分，他在家裡和妹妹的搞笑對話：</p>
+          <p><em>Bob: "I failed my test! Mr. Davis <strong>lost his cool</strong> and threw a chalk!"</em><br>
+             <em>Ted: "You should have <strong>hit the books</strong> last night! It was <strong>easy as pie</strong>!"</em></p>
+          <p><strong>核心片語解析：</strong></p>
+          <ul>
+            <li><code>hit the books</code>：拼命讀書。➔ <em>Before the exam, I need to hit the books.</em></li>
+            <li><code>lose one's cool</code>：發脾氣、失去冷靜。➔ <em>The teacher lost his cool.</em></li>
+            <li><code>easy as pie</code>：非常簡單（像吃派一樣容易）。➔ <em>Don't worry, the quiz is easy as pie!</em></li>
+          </ul>
+        `
+      },
+      { day: 30, title: "第 30 關：Speak English! 伸出援手大作戰", focus: "Amy Gillett 《Speak English Like an American》：日常互助片語", q: "“This homework is very hard. Can you ____?”", opts: ["cost an arm and a leg", "give me a hand", "lose your cool"], ans: 1, exp: "請求別人「幫個忙」，口語常說 give someone a hand。",
+        vocab: [
+          { word: "hand", phonetic: "/hænd/", definition: "手/幫助", tip: "手部的構造。", example: {en: "Can you give me a hand?", zh: "你可以幫我一下嗎？"} },
+          { word: "water", phonetic: "/ˈwɔːtər/", definition: "水", tip: "水。", example: {en: "Drink more water every day.", zh: "每天多喝水。"} },
+          { word: "tongue", phonetic: "/tʌŋ/", definition: "舌頭", tip: "諧音「躺」➔ 舌頭平「躺」在嘴巴裡。", example: {en: "She burned her tongue on the hot soup.", zh: "她被熱湯燙到舌頭了。"} },
+          { word: "forgot", phonetic: "/fərˈɡɑːt/", definition: "忘記(過去式)", tip: "forget 的過去式。", example: {en: "I forgot to bring my pencil case.", zh: "我忘記帶鉛筆盒了。"} },
+          { word: "helpful", phonetic: "/ˈhelpfl/", definition: "有幫助的", tip: "help (幫助) + ful (充滿) ➔ 有幫助的。", example: {en: "She is always helpful to others.", zh: "她總是樂於助人。"} }
+        ],
+        study: [
+          { title: "Give someone a hand", desc: "意為「幫助某人」，並不是把手切下來給他。", tip: "口語常用：Could you give me a hand? (你能幫我個忙嗎？)" },
+          { title: "In hot water", desc: "意為「陷入大麻煩/水深火熱中」。", tip: "畫面：小青蛙掉進滾燙的熱水裡 ➔ 完蛋了，遇到大麻煩！" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法情境對話 (改編自 《Speak English Like an American》)</strong></p>
+          <p>當同學在搬一大疊聯絡簿時：</p>
+          <p><em>Amy: "Hey, you look <strong>in hot water</strong>. Let me <strong>give you a hand</strong>!"</em><br>
+             <em>Leo: "Thanks! The English name of this word is <strong>on the tip of my tongue</strong>, but I forgot!"</em></p>
+          <p><strong>核心片語解析：</strong></p>
+          <ul>
+            <li><code>give someone a hand</code>：幫忙。➔ <em>Can you give me a hand with this desk?</em></li>
+            <li><code>in hot water</code>：陷入麻煩。➔ <em>If you don't do homework, you'll be in hot water.</em></li>
+            <li><code>on the tip of my tongue</code>：就在嘴邊（差點就想起來了）。➔ <em>Her name is on the tip of my tongue!</em></li>
+          </ul>
+        `
+      },
+      { day: 31, title: "第 31 關：Speak English! 商店街的殺價魔法", focus: "Amy Gillett 《Speak English Around Town》：日常購物口語", q: "“The new computer ____. I don't have enough money.”", opts: ["is easy as pie", "costs an arm and a leg", "gives me a hand"], ans: 1, exp: "形容電腦「極其昂貴」，口語比喻為 costs an arm and a leg。",
+        vocab: [
+          { word: "cost", phonetic: "/kɔːst/", definition: "花費/價值", tip: "花費金錢。", example: {en: "How much does the book cost?", zh: "這本書多少錢？"} },
+          { word: "arm", phonetic: "/ɑːrm/", definition: "手臂", tip: "手臂。", example: {en: "She broke her arm at PE class.", zh: "她在體育課摔斷了手臂。"} },
+          { word: "leg", phonetic: "/leɡ/", definition: "腿", tip: "雙腿的腿。", example: {en: "He hurt his leg during the race.", zh: "他在比賽中腿受傷了。"} },
+          { word: "buck", phonetic: "/bʌk/", definition: "元(口語美金)", tip: "口語中 dollar 的代稱。", example: {en: "It only costs a buck!", zh: "只要一塊錢！"} },
+          { word: "figure", phonetic: "/ˈfɪɡjər/", definition: "公仔/數字", tip: "公仔模型。", example: {en: "I have a figure of my favorite hero.", zh: "我有一個最喜歡英雄的公仔。"} }
+        ],
+        study: [
+          { title: "Cost an arm and a leg", desc: "形容東西「極其昂貴」（貴到要拿一隻手和一隻腳來換）。", tip: "畫面：買一台最新 iPhone，結果老闆要切掉你的手跟腳 ➔ 超級貴！" },
+          { title: "Buck", desc: "美式口語中「美金/元」的代稱，例如 5 bucks = 5 dollars。", tip: "注意：口語非常常用！" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法情境對話 (改編自 《Speak English Around Town》)</strong></p>
+          <p>在公仔玩具店裡：</p>
+          <p><em>Sam: "Wow, this magic figure costs 100 <strong>bucks</strong>! That's too expensive!"</em><br>
+             <em>Shopkeeper: "But it is rare! Usually it <strong>costs an arm and a leg</strong> online!"</em></p>
+          <p><strong>核心片語解析：</strong></p>
+          <ul>
+            <li><code>cost an arm and a leg</code>：極度昂貴。➔ <em>This sports car costs an arm and a leg.</em></li>
+            <li><code>buck</code>：元（口語美金）。➔ <em>It only costs ten bucks.</em></li>
+          </ul>
+        `
+      },
+      { day: 32, title: "第 32 關：Speak English! 打電話訂起司披薩", focus: "Amy Gillett 《Speak English Around Town》：電話應對與日常美食", q: "“Smelling the barbecue, ____.”", opts: ["my mouth is watering", "I'm in hot water", "I hit the books"], ans: 0, exp: "聞到烤肉香，口語表達「口水直流」是 my mouth is watering。",
+        vocab: [
+          { word: "mouth", phonetic: "/maʊθ/", definition: "嘴巴", tip: "嘴巴。", example: {en: "Do not talk with your mouth full.", zh: "嘴裡有東西時不要說話。"} },
+          { word: "water", phonetic: "/ˈwɔːtər/", definition: "水/流口水", tip: "口水/液體。", example: {en: "Drink more water every day.", zh: "每天多喝水。"} },
+          { word: "pizza", phonetic: "/ˈpiːtsə/", definition: "披薩", tip: "義式披薩。", example: {en: "Let us order a pizza for dinner.", zh: "我們晚餐來訂披薩吧。"} },
+          { word: "order", phonetic: "/ˈɔːrdər/", definition: "訂購/點餐", tip: "打電話點餐。", example: {en: "I would like to order a cheeseburger.", zh: "我想點一個起司漢堡。"} },
+          { word: "smell", phonetic: "/smel/", definition: "聞起來/氣味", tip: "聞香氣。", example: {en: "Something smells delicious!", zh: "有什麼東西聞起來好香！"} }
+        ],
+        study: [
+          { title: "My mouth is watering", desc: "形容「垂涎三尺/流口水」。", tip: "畫面：聞到炸雞香，嘴巴在「噴水」➔ 流口水。" },
+          { title: "What's up?", desc: "問候「近來如何/怎麼了」，非常口語。", tip: "回覆可以用 Not much. (沒什麼特別的)" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法情境對話 (改編自 《Speak English Around Town》)</strong></p>
+          <p>週五放學後，打電話給同學：</p>
+          <p><em>Tim: "Hey Mike, <strong>what's up</strong>? I am ordering a pepperoni pizza!"</em><br>
+             <em>Mike: "Oh! <strong>My mouth is watering</strong>! Can I come over?"</em></p>
+          <p><strong>核心片語解析：</strong></p>
+          <ul>
+            <li><code>what's up?</code>：怎麼啦？/ 近況如何？➔ <em>Hey bro, what's up?</em></li>
+            <li><code>my mouth is watering</code>：垂涎三尺。➔ <em>The bakery smells so good; my mouth is watering!</em></li>
+          </ul>
+        `
+      },
+      { day: 33, title: "第 33 關：Speak English! 週末去哪裡鬼混？", focus: "Amy Gillett 《Speak English Like an American》：邀約與買單口語", q: "“Do you want to ____ at the park this Saturday?”", opts: ["go Dutch", "hang out", "lose your cool"], ans: 1, exp: "和朋友出去「聚會/閒晃/鬼混」，口語說 hang out。",
+        vocab: [
+          { word: "hang", phonetic: "/hæŋ/", definition: "掛/閒晃", tip: "跟朋友聚在一起玩。", example: {en: "Let us hang out at the park today.", zh: "今天去公園閒晃吧。"} },
+          { word: "park", phonetic: "/pɑːrk/", definition: "公園", tip: "大自然公園。", example: {en: "We played in the park after school.", zh: "我們放學後在公園玩耍。"} },
+          { word: "dutch", phonetic: "/dʌtʃ/", definition: "荷蘭的/各自付帳", tip: "AA制付錢。", example: {en: "Let us go Dutch today.", zh: "今天我們各付各的吧。"} },
+          { word: "wallet", phonetic: "/ˈwɑːlɪt/", definition: "錢包", tip: "諧音「哇哩」➔ 錢包裡沒錢了哇哩勒！", example: {en: "I left my wallet at home.", zh: "我把錢包落在家裡了。"} },
+          { word: "friend", phonetic: "/frend/", definition: "朋友", tip: "好朋友。", example: {en: "A good friend listens to you.", zh: "好朋友會傾聽你說話。"} }
+        ],
+        study: [
+          { title: "Hang out", desc: "意為「閒晃/聚會/鬼混」，年輕人最愛用。", tip: "例句：Do you want to hang out this Saturday?" },
+          { title: "Go Dutch vs. On me", desc: "Go Dutch 是「平分帳單/AA制」；It's on me 是「我請客/算在我身上」。", tip: "想像：荷蘭人(Dutch)算得很清楚 ➔ 平分；on me ➔ 東西砸在我身上 ➔ 我付錢。" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法情境對話 (改編自 《Speak English Like an American》)</strong></p>
+          <p>計畫週末行程：</p>
+          <p><em>Jack: "Let's <strong>hang out</strong> at the park tomorrow. We can buy ice cream."</em><br>
+             <em>Lucy: "Cool! We can <strong>go Dutch</strong>, or next time it's <strong>on me</strong>!"</em></p>
+          <p><strong>核心片語解析：</strong></p>
+          <ul>
+            <li><code>hang out</code>：鬼混、閒逛。➔ <em>Where do you guys usually hang out after school?</em></li>
+            <li><code>go Dutch</code>：各自付帳、AA制。➔ <em>Let's go Dutch on the dinner.</em></li>
+            <li><code>It is on me</code>：我請客。➔ <em>Put your wallet away; it's on me.</em></li>
+          </ul>
+        `
+      },
+      { day: 34, title: "第 34 關：101萬用動詞之三 ── MAKE 的製造與使役魔法", focus: "阿部一《讓英文瞬間變強的101個動詞》：MAKE 的強迫與創造", q: "“The funny clown made the students ____ loudly.”", opts: ["laugh", "to laugh", "laughing"], ans: 0, exp: "make 是使役動詞，後面要接受詞（the students）加原形動詞（laugh）。",
+        vocab: [
+          { word: "make", phonetic: "/meɪk/", definition: "使得/製造", tip: "施加力量使其改變狀態。", example: {en: "The joke made everyone laugh.", zh: "這個笑話讓大家都笑了。"} },
+          { word: "clown", phonetic: "/klaʊn/", definition: "小丑", tip: "諧音「哭鬧」➔ 搞笑小丑讓哭鬧的小孩笑了。", example: {en: "The clown made funny faces.", zh: "小丑做了各種搞笑表情。"} },
+          { word: "laugh", phonetic: "/læf/", definition: "大笑", tip: "哈哈大笑。", example: {en: "His joke made me laugh out loud.", zh: "他的笑話讓我哈哈大笑。"} },
+          { word: "stand", phonetic: "/stænd/", definition: "站立", tip: "站立起來。", example: {en: "Please stand up and answer the question.", zh: "請站起來回答問題。"} },
+          { word: "movie", phonetic: "/ˈmuːvi/", definition: "電影", tip: "影院電影。", example: {en: "Let us watch a movie on Friday night.", zh: "我們週五晚上去看電影吧。"} }
+        ],
+        study: [
+          { title: "使役動詞用法", desc: "make + 受詞 + 原形動詞 (VR)，表達「強迫某人做某事」。例如：My mother made me clean my room.", tip: "注意：這是會考萬年考點！後面接原形動詞，不能加 to！" },
+          { title: "製造關係或錯誤", desc: "make friends (交朋友), make mistakes (犯錯)。", tip: "動詞 make 有創造、產生的本質意圖。" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《讓英文瞬間變強的101個動詞》)</strong></p>
+          <p><code>make</code> 的核心是<strong>「施加力量，使其產生某種新狀態」</strong>：</p>
+          <ul>
+            <li><strong>使役用法：強迫或促使（會考必考！）</strong><br>
+              ➔ 公式：<code>Subject + make + Person + VR (原形動詞)</code><br>
+              ➔ <em>The movie made me laugh.</em> (這部電影讓我大笑。)<br>
+              ➔ <em>The teacher made Jack stand up.</em> (老師命令傑克站起來。注意是 stand，不是 to stand)</li>
+            <li><strong>常用搭配片語</strong>：<br>
+              ➔ <em>make a mistake</em> (犯錯) / <em>make friends with...</em> (與...交朋友)</li>
+          </ul>
+        `
+      },
+      { day: 35, title: "第 35 關：【副本重整日】第五週美式常用片語與口語大集合", focus: "Week 5 美式生活口語與日常會話 (No New Input)", q: "“片語 in hot water 是什麼意思？”", opts: ["在溫泉裡泡澡", "遇到大麻煩/處境困難", "非常熱心"], ans: 1, exp: "in hot water 比喻像掉進熱水裡一樣處境危險、遇到大麻煩。", vocab: [] },
+      
+      // Week 6 - Word Roots
+      { day: 36, title: "第 36 關：語源魔法書 ── sub-（下方）與 trans-（跨越）", focus: "清水建二《英文單字語源圖鑑》：利用字根字首秒記單字", q: "“單字 subway (地鐵) 中的字首 sub- 代表什麼方向含意？”", opts: ["向外 (out)", "在...下方 (under)", "跨越 (across)"], ans: 1, exp: "sub- 代表「在...下方」，way 是路，在地下走的路即為 subway (地鐵)。",
+        vocab: [
+          { word: "subway", phonetic: "/ˈsʌbweɪ/", definition: "地鐵", tip: "sub 地面下 + way 路 ➔ 地鐵。", example: {en: "We took the subway to the museum.", zh: "我們搭地鐵去博物館。"} },
+          { word: "subject", phonetic: "/ˈsʌbdʒɪkt/", definition: "學科/臣民", tip: "sub 之下 + ject 投 ➔ 被投在國王之下的臣民或學科。", example: {en: "English is my favorite subject.", zh: "英文是我最喜歡的科目。"} },
+          { word: "transport", phonetic: "/trænsˈpɔːrt/", definition: "運輸", tip: "trans 跨越 + port 港口 ➔ 跨越港口搬運 ➔ 運輸。", example: {en: "Public transport is eco-friendly.", zh: "大眾運輸很環保。"} },
+          { word: "translate", phonetic: "/trænzˈleɪt/", definition: "翻譯", tip: "trans 跨越 + late 帶過 ➔ 跨越語言帶過意思 ➔ 翻譯。", example: {en: "Can you translate this sentence?", zh: "你能翻譯這個句子嗎？"} },
+          { word: "submarine", phonetic: "/ˌsʌbməˈriːn/", definition: "潛水艇", tip: "sub 下面 + marine 海洋的 ➔ 海底下的船。", example: {en: "A submarine can go deep underwater.", zh: "潛水艇可以深入水中。"} }
+        ],
+        study: [
+          { title: "字首 sub- 的含義", desc: "表示「在...下方」。例如 subway (在地面下走的路 ➔ 地鐵)。", tip: "想像：潛水艇 submarine = sub- 下方 + marine 海洋的。" },
+          { title: "字首 trans- 的含義", desc: "表示「跨越、穿過」。例如 transport (跨越港口搬運 ➔ 運輸)。", tip: "翻譯 translate = trans- 跨越 + late 說話 ➔ 跨越語言去說話 ➔ 翻譯。" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《英文單字語源圖鑑》)</strong></p>
+          <p>背單字的終極咒語是**「語源拆解法」**。單字就像是樂高積木，是由「字首（方向/狀態）+ 字根（核心意思）」拼起來的：</p>
+          <ul>
+            <li><strong>字首 <code>sub-</code> = 在下方 (under)</strong><br>
+              ➔ <code>subway</code> (sub 地下 + way 路) ➔ 地鐵。<br>
+              ➔ <code>subject</code> (sub 在...之下 + ject 投擲 ➔ 被投擲在國王底下的臣民/學科) ➔ 科目；主題。</li>
+            <li><strong>字首 <code>trans-</code> = 跨越、越過 (across)</strong><br>
+              ➔ <code>transport</code> (trans 跨越 + port 港口 ➔ 跨越港口運送) ➔ 運輸。<br>
+              ➔ <code>translate</code> (trans 跨越 + late 帶過/說 ➔ 將意思跨越語言帶過去) ➔ 翻譯。</li>
+          </ul>
+        `
+      },
+      { day: 37, title: "第 37 關：語源魔法書 ── ex-（向外）與 im-/in-（向內）", focus: "清水建二《英文單字語源圖鑑》：向外與向內的極限對決", q: "“將貨物往港口外 (ex-) 運送，這個單字是？”", opts: ["export (出口)", "import (進口)", "transport (運輸)"], ans: 0, exp: "ex- (向外) + port (港口) = export (出口)。",
+        vocab: [
+          { word: "export", phonetic: "/ɪkˈspɔːrt/", definition: "出口/輸出", tip: "ex 向外 + port 港口 ➔ 運出港口 ➔ 出口。", example: {en: "Taiwan exports a lot of electronics.", zh: "台灣出口很多電子產品。"} },
+          { word: "import", phonetic: "/ˈɪmpɔːrt/", definition: "進口/輸入", tip: "im 向內 + port 港口 ➔ 運進港口 ➔ 進口。", example: {en: "We import fruits from overseas.", zh: "我們從海外進口水果。"} },
+          { word: "exit", phonetic: "/ˈeɡzɪt/", definition: "安全出口", tip: "ex 向外 + it 走 ➔ 往外走的路 ➔ 出口。", example: {en: "Please use the emergency exit.", zh: "請使用緊急出口。"} },
+          { word: "inside", phonetic: "/ˌɪnˈsaɪd/", definition: "在...內部", tip: "in 內部 + side 邊緣 ➔ 內部。", example: {en: "Stay inside during the typhoon.", zh: "颱風期間待在室內。"} },
+          { word: "inspect", phonetic: "/ɪnˈspekt/", definition: "檢查/視察", tip: "in 往內 + spect 看 ➔ 往裡面看仔細 ➔ 檢查。", example: {en: "The teacher will inspect our work.", zh: "老師會檢查我們的作業。"} }
+        ],
+        study: [
+          { title: "字首 ex- 的含義", desc: "表示「向外」。例如 export (搬到港口外面 ➔ 出口)。", tip: "出口 exit = ex- 向外 + it 走 ➔ 走出去的地方 ➔ 出口。" },
+          { title: "字首 im-/in- 的含義", desc: "表示「向內、在...裡面」。例如 import (搬進港口裡面 ➔ 進口)。", tip: "室內 indoor = in- 裡面 + door 門 ➔ 門裡面的。" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《英文單字語源圖鑑》)</strong></p>
+          <p>今天學習一組相反方向的超強字首：</p>
+          <ul>
+            <li><strong>字首 <code>ex-</code> = 向外 (out)</strong><br>
+              ➔ <code>export</code> (ex 向外 + port 港口 ➔ 往港口外運) ➔ 出口。<br>
+              ➔ <code>exit</code> (ex 向外 + it 走 ➔ 往外走的路) ➔ 安全出口。</li>
+            <li><strong>字首 <code>im- / in-</code> = 向內、在內 (in)</strong><br>
+              ➔ <code>import</code> (im 向內 + port 港口 ➔ 往港口內運) ➔ 進口。<br>
+              ➔ <code>inspect</code> (in 往內 + spect 看 ➔ 往裡面仔細看) ➔ 檢查；視察。</li>
+          </ul>
+        `
+      },
+      { day: 38, title: "第 38 關：語源魔法書 ── uni-（單一）與 bi-（雙重）", focus: "清水建二《英文單字語源圖鑑》：數字語源與視覺圖像", q: "“單字 bicycle (自行車) 中的字首 bi- 代表數字多少？”", opts: ["一 (one)", "二 (two)", "三 (three)"], ans: 1, exp: "bi- 代表數字「二/雙」，cycle 是圓圈/輪子，兩個輪子的車即為 bicycle。",
+        vocab: [
+          { word: "uniform", phonetic: "/ˈjuːnɪfɔːrm/", definition: "制服", tip: "uni 單一 + form 形式 ➔ 單一形式的衣服 ➔ 制服。", example: {en: "We wear uniforms to school every day.", zh: "我們每天穿制服上學。"} },
+          { word: "universe", phonetic: "/ˈjuːnɪvɜːrs/", definition: "宇宙", tip: "uni 一體 + verse 旋轉 ➔ 旋轉為一個整體的世界 ➔ 宇宙。", example: {en: "The universe is incredibly large.", zh: "宇宙大得難以置信。"} },
+          { word: "bicycle", phonetic: "/ˈbaɪsɪkl/", definition: "自行車", tip: "bi 雙輪 + cycle 圓圈 ➔ 自行車。", example: {en: "She rides her bicycle to school.", zh: "她騎腳踏車上學。"} },
+          { word: "bilingual", phonetic: "/ˌbaɪˈlɪŋɡwəl/", definition: "雙語的", tip: "bi 二 + lingual 語言的 ➔ 會講兩種語言的。", example: {en: "Being bilingual is a great skill.", zh: "會雙語是很棒的技能。"} },
+          { word: "unicorn", phonetic: "/ˈjuːnɪkɔːrn/", definition: "獨角獸", tip: "uni 單一 + corn 角 ➔ 單一隻角的野獸。", example: {en: "She collects unicorn stickers.", zh: "她收集獨角獸貼紙。"} }
+        ],
+        study: [
+          { title: "字首 uni- 的含義", desc: "表示「單一/一 (one)」。例如 uniform (一種類型的衣服 ➔ 制服)。", tip: "獨角獸 unicorn = uni- 單一 + corn 角 ➔ 單一隻角的野獸。" },
+          { title: "字首 bi- 的含義", desc: "表示「二/雙 (two)」。例如 bicycle (兩個輪子的圈圈 ➔ 自行車)。", tip: "雙語的 bilingual = bi- 兩個 + lingual 語言的 ➔ 會講兩種語言的。" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《英文單字語源圖鑑》)</strong></p>
+          <p>英文單字中也藏有數字的密碼！學會這兩個字首，一眼看穿單字數量：</p>
+          <ul>
+            <li><strong>字首 <code>uni-</code> = 單一、一 (one)</strong><br>
+              ➔ <code>uniform</code> (uni 單一 + form 形式) ➔ 制服。<br>
+              ➔ <code>universe</code> (uni 一體 + verse 旋轉 ➔ 旋轉為一個整體的世界) ➔ 宇宙。</li>
+            <li><strong>字首 <code>bi-</code> = 二、雙 (two)</strong><br>
+              ➔ <code>bicycle</code> (bi 二 + cycle 圓圈/輪子) ➔ 自行車。<br>
+              ➔ <code>bilingual</code> (bi 二 + lingual 語言的) ➔ 雙語的。</li>
+          </ul>
+        `
+      },
+      { day: 39, title: "第 39 關：時間與空間的魔術師 ── at, in, on 空間定位法", focus: "黃亭瑋《英文文法有一套》：空間與時間介系詞的視覺化思考", q: "“My brother's birthday is ____ October 15th.”", opts: ["at", "on", "in"], ans: 1, exp: "具體的日期（如 October 15th）是「面」的概念，配合介系詞 on；若只有月份 October 則用 in。",
+        vocab: [
+          { word: "birthday", phonetic: "/ˈbɜːrθdeɪ/", definition: "生日", tip: "出生的一天。", example: {en: "Happy birthday! Make a wish!", zh: "生日快樂！許個願望！"} },
+          { word: "calendar", phonetic: "/ˈkælɪndər/", definition: "日曆/日程表", tip: "計算月尾的日曆。", example: {en: "Check the calendar for the date.", zh: "看日曆查日期。"} },
+          { word: "date", phonetic: "/deɪt/", definition: "日期/約會", tip: "今天日期。", example: {en: "What is the date today?", zh: "今天幾月幾號？"} },
+          { word: "space", phonetic: "/speɪs/", definition: "空間/太空", tip: "宇宙空間大到可以活四輩子！", example: {en: "There is no space left in my bag.", zh: "我的包包裡已經沒有空間了。"} },
+          { word: "season", phonetic: "/ˈsiːzn/", definition: "季節", tip: "海的兒子。", example: {en: "Spring is my favorite season.", zh: "春天是我最喜歡的季節。"} }
+        ],
+        study: [
+          { title: "介系詞 at", desc: "表示「點」的概念（特定的地點或精準的時間點），例如 at 7:00, at the bus stop。", tip: "想像：在地圖上用手指戳一個「小紅點」就是 at！" },
+          { title: "介系詞 on", desc: "表示「面」的概念（在表面上或特定的日期/星期），例如 on the desk, on Monday, on October 10th。", tip: "想像：一個平鋪的「桌面」或「日曆紙面」就是 on！" },
+          { title: "介系詞 in", desc: "表示「立體空間」或「大範圍時間」（在容器、城市內，或月份/年份），例如 in the room, in October, in 2026。", tip: "想像：一個可以走進去的「魔法紙箱」就是 in！" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《英文文法有一套》)</strong></p>
+          <p>國中會考最愛考 <code>at</code>、<code>on</code>、<code>in</code> 的區分。不要死背，請用大腦的<strong>空間感</strong>來記憶：</p>
+          <table border="1" cellpadding="5" style="border-collapse:collapse; margin-bottom:15px; width:100%;">
+            <tr bgcolor="var(--primary-light)">
+              <th>介系詞</th>
+              <th>空間認知 (核心概念)</th>
+              <th>時間應用範例</th>
+            </tr>
+            <tr>
+              <td><strong>at</strong></td>
+              <td>針尖般的<strong>「點」</strong></td>
+              <td>at 8:30 (精準時間點)、at noon</td>
+            </tr>
+            <tr>
+              <td><strong>on</strong></td>
+              <td>接觸的<strong>「面」</strong></td>
+              <td>on Sunday (特定星期)、on October 15th (特定日期)</td>
+            </tr>
+            <tr>
+              <td><strong>in</strong></td>
+              <td>包圍的<strong>「立體空間 / 容器」</strong></td>
+              <td>in the morning (長時間段)、in October (整整一個月)、in 2026</td>
+            </tr>
+          </table>
+        `
+      },
+      { day: 40, title: "第 40 關：會考大Boss挑戰！國中英文常錯坑大盤點", focus: "黃亭瑋《英文文法有一套》：會考文法與雙連接詞欺敵術", q: "“____ she was tired, she still finished her homework.”", opts: ["Although", "Although ..., but", "But"], ans: 0, exp: "雖然 (Although) 與但是 (but) 絕不能同時出現在同一句中，所以前半句用 Although，後半句就不能有 but。",
+        vocab: [
+          { word: "mistake", phonetic: "/mɪˈsteɪk/", definition: "錯誤", tip: "拿錯了。", example: {en: "Do not worry about making mistakes.", zh: "犯錯不用擔心。"} },
+          { word: "correct", phonetic: "/kəˈrekt/", definition: "訂正/正確", tip: "變正變直。", example: {en: "Please correct your homework carefully.", zh: "請仔細訂正你的作業。"} },
+          { word: "weakness", phonetic: "/ˈwiːknəs/", definition: "弱點", tip: "weak (虛弱) + ness ➔ 弱點。", example: {en: "Knowing your weakness helps you grow.", zh: "了解自己的弱點有助於成長。"} },
+          { word: "diagnose", phonetic: "/ˌdaɪəɡˈnoʊs/", definition: "診斷", tip: "診斷疾病。", example: {en: "The doctor diagnosed his illness.", zh: "醫生診斷出他的病情。"} },
+          { word: "interested", phonetic: "/ˈɪntrəstɪd/", definition: "有興趣的", tip: "有興趣的。", example: {en: "Are you interested in learning coding?", zh: "你對學習程式設計有興趣嗎？"} }
+        ],
+        study: [
+          { title: "雙連接詞致命陷阱", desc: "Although (雖然) 與 but (但是) 絕不能出現在同一個句子中！Because (因為) 與 so (所以) 也是！", tip: "注意：會考年年必考！只要看到 Although，選項裡有 but 的一定要刪掉！" },
+          { title: "使役動詞欺敵術", desc: "動詞 help (幫助) 可以接 (to) VR；但 make, let, have 只能接原形動詞 (VR)！", tip: "例如：made me laugh (正確)，made me to laugh (錯誤！)" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (出自 《英文文法有一套》)</strong></p>
+          <p>在衝刺階段，最有效率的提分方法是複習「常錯坑」：</p>
+          <ul>
+            <li><strong>致命雷區 1：雙連接詞連用</strong><br>
+              ➔ 錯誤：<em>Although it was raining, but he still went out.</em> (但中文說雖然...但是...)<br>
+              ➔ 正確：<em>Although it was raining, he still went out.</em></li>
+            <li><strong>致命雷區 2：使役動詞後面偷塞 to</strong><br>
+              ➔ 錯誤：<em>My dad let me to play video games.</em><br>
+              ➔ 正確：<em>My dad let me play video games.</em></li>
+          </ul>
+        `
+      },
+      { day: 41, title: "第 41 關：勇者最後的擦槍日 ── 防禦性錯題本整理", focus: "黃亭瑋《英文文法有一套》+ 卡斯滕《冠軍記憶術》", q: "“面對英文會考，考前最後一天的最佳複習策略是？”", opts: ["重新做幾十篇全新的模擬題", "溫習自己的錯題本，把漏洞補好", "把字典從 A 字母背到 Z"], ans: 1, exp: "溫習錯題本（防禦性複習）可以最快速補全知識漏洞，避免重複犯錯。",
+        vocab: [
+          { word: "weakness", phonetic: "/ˈwiːknəs/", definition: "弱點/虛弱", tip: "弱點。", example: {en: "Knowing your weakness helps you grow.", zh: "了解自己的弱點有助於成長。"} },
+          { word: "diagnostic", phonetic: "/ˌdaɪəɡˈnɑːstɪk/", definition: "診斷的", tip: "diagnose 的形容詞。", example: {en: "I took a diagnostic test to check my level.", zh: "我做了一個診斷測驗來了解我的程度。"} },
+          { word: "focus", phonetic: "/ˈfoʊkəs/", definition: "專注/焦點", tip: "偷看書。", example: {en: "Please focus on the teacher's words.", zh: "請專注聽老師說話。"} },
+          { word: "strength", phonetic: "/streŋkθ/", definition: "優勢/力量", tip: "優勢。", example: {en: "Reading is one of my strengths.", zh: "閱讀是我的優勢之一。"} },
+          { word: "success", phonetic: "/səkˈses/", definition: "成功", tip: "努力走到底就是「成功」！", example: {en: "Practice every day, and success will come.", zh: "每天練習，成功終將到來。"} }
+        ],
+        study: [
+          { title: "建立防禦性錯題本", desc: "不要再做新題目！把過去 40 天做錯的題目重新做一遍，並記錄做錯的原因。", tip: "大腦思維：把漏洞補好，就是最強的進攻！" },
+          { title: "宮殿走讀複習", desc: "在腦海中，重新走讀你的 42 個宮殿位置，確認這 6 週擺放的圖像依然鮮明。", tip: "給自己倒杯溫水，你離英語大魔導士只差最後一步了！" }
+        ],
+        lessonHtml: `
+          <p><strong>📖 魔法概念解析 (結合 《冠軍記憶術》)</strong></p>
+          <p>恭喜你！冒險進入了第 41 天。今天的主線任務是「防禦與固化」：</p>
+          <ul>
+            <li><strong>為什麼要用防禦性錯題本？</strong><br>
+              考試時，決定勝負的不是你做對了幾百道簡單題，而是你能不能「不犯重複的錯誤」。請拿出你的筆記本，重新檢視前幾天錯過的 Quiz！</li>
+            <li><strong>記憶宮殿總動員</strong><br>
+              閉上眼睛，走一遍你的教室。坐在窗戶旁的同學身上，是不是掛著 \`go-went-gone\`？講台上的黑板，是不是貼著 \`Although / but\` 的禁止符號？這就是你的長期記憶！</li>
+          </ul>
+        `
+      },
+      { day: 42, title: "第 42 關：【副本大通關】記憶大魔導士終極挑戰！", focus: "42天完整英語肌肉與記憶內化結業 (No New Input)", q: "“恭喜通關！以下哪項是維持英語肌肉直覺的最好習慣？”", opts: ["完全不再碰英文", "每天用英文自我描述生活 (自言自語法)，維持宮殿走讀", "背誦一整本字典"], ans: 1, exp: "每天在生活中持續應用與提取，是固化語言肌肉的唯一法則。", vocab: [] }
+    ];
+
+    // Push auto-generated days to daysData
+    remainingDaysFocus.forEach(r => {
+      // Create a student friendly lessonHtml
+      const isReviewDay = r.title.includes("重整日") || r.day === 42;
+      let lesson = "";
+      if (isReviewDay) {
+        lesson = `
+          <h3>🌟 第 ${Math.ceil(r.day/7)} 週通關成就解鎖！</h3>
+          <p>今天是「無新內容日」，讓我們整理魔法行囊：</p>
+          <ol>
+            <li>走一遍你的記憶宮殿，確認這禮拜擺放的魔法咒語是否依然鮮明。</li>
+            <li>點擊上方的 **「記憶傳送陣 (Spaced Review)」** 翻看舊卡片。</li>
+            <li>完成下方的關卡測驗！</li>
+          </ol>
+        `;
+      } else {
+        lesson = `
+          <p><strong>📖 魔法概念解析</strong></p>
+          <p>今日修煉重點是：<code>${r.focus}</code>。</p>
+          <p>這在會考中非常常見！請務必仔細閱讀例句，並在大腦中建立鮮明的畫面。</p>
+          <div class="magic-tip-block">
+            <strong>💡 魔法重點提示：</strong>在腦海中，為這個文法規則編造一個荒謬的故事，並把它放在你教室的特定座位上！
+          </div>
+        `;
+      }
+
+      daysData.push({
+        day: r.day,
+        title: r.title,
+        focus: r.focus,
+        source: r.source || "",
+        study: r.study || [
+          { title: `${r.title} 主線任務`, desc: `掌握：${r.focus}。`, tip: "利用大腦視覺化記憶，想像一個好笑的畫面掛鉤它。" }
+        ],
+        lessonHtml: r.lessonHtml || lesson,
+        reviews: r.reviews || [`Day ${r.day - 1}`, `Day ${Math.max(1, r.day - 7)}`],
+        quizzes: r.quizzes || [
+          {
+            q: r.q,
+            options: r.opts,
+            correct: r.ans,
+            explanation: r.exp
+          }
+        ],
+        vocab: r.vocab || []
+      });
+    });
+
+    // ==========================================================================
+    // STATE MANAGEMENT (localStorage)
+    // ==========================================================================
+    let appState = {
+      theme: "light",
+      currentDay: 1,
+      completedDays: [],
+      checkboxProgress: {},
+      streak: 0,
+      lastActiveDate: "",
+      memorizedVocab: {} // day -> array of vocab indices: { 1: [0, 2] }
+    };
+
+    function saveState() {
+      localStorage.setItem("dtess_junior_state", JSON.stringify(appState));
+      updateProgressUI();
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem("dtess_junior_state");
+      if (saved) {
+        appState = { ...appState, ...JSON.parse(saved) };
+      }
+      
+      document.documentElement.setAttribute("data-theme", appState.theme);
+      
+      const today = new Date().toDateString();
+      if (appState.lastActiveDate && appState.lastActiveDate !== today) {
+        const lastDate = new Date(appState.lastActiveDate);
+        const diffTime = Math.abs(new Date(today) - lastDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) {
+          appState.streak += 1;
+        } else if (diffDays > 1) {
+          appState.streak = 1;
+        }
+      } else if (!appState.lastActiveDate) {
+        appState.streak = 1;
+      }
+      appState.lastActiveDate = today;
+      saveState();
+    }
+
+    // ==========================================================================
+    // UI RENDERING
+    // ==========================================================================
+    function initApp() {
+      // 動態將國中單字資料庫併入 daysData
+      Object.keys(juniorHighVocabDB).forEach(dayKey => {
+        const dNum = parseInt(dayKey);
+        if (daysData[dNum - 1]) {
+          daysData[dNum - 1].vocab = juniorHighVocabDB[dNum];
+        }
+      });
+
+      // 合併來源書籍與三題挑戰測驗資料庫
+      daysData.forEach(d => {
+        const entry = quizzesAndSourcesDB[d.day];
+        if (entry) {
+          d.source = entry.source;
+          d.quizzes = entry.quizzes;
+        }
+      });
+
+      loadState();
+      renderDayList();
+      selectDay(appState.currentDay);
+      initTabNavigation();
+      initThemeToggle();
+    }
+
+    function renderDayList() {
+      const dayListEl = document.getElementById("dayList");
+      dayListEl.innerHTML = "";
+      
+      daysData.forEach(d => {
+        const item = document.createElement("button");
+        item.className = "day-item";
+        item.id = `day-item-${d.day}`;
+        
+        if (appState.completedDays.includes(d.day)) {
+          item.classList.add("completed");
+        } else if (d.day === appState.currentDay) {
+          item.classList.add("in-progress");
+        }
+        
+        const isCompleted = appState.completedDays.includes(d.day);
+        const indicatorText = isCompleted ? "✓" : d.day;
+        
+        item.innerHTML = `
+          <div class="day-status-indicator">${indicatorText}</div>
+          <div class="day-item-text">
+            <div class="day-title">Quest ${d.day}</div>
+            <div class="day-subtitle">${d.title.split("：")[1] || d.focus}</div>
+          </div>
+        `;
+        
+        item.onclick = () => selectDay(d.day);
+        dayListEl.appendChild(item);
+      });
+    }
+
+    let currentQuizIndex = 0;
+
+    function selectDay(dayNum) {
+      appState.currentDay = dayNum;
+      currentQuizIndex = 0; // Reset question index when switching days
+      
+      document.querySelectorAll(".day-item").forEach(item => item.classList.remove("active"));
+      const activeItem = document.getElementById(`day-item-${dayNum}`);
+      if (activeItem) activeItem.classList.add("active");
+      
+      const d = daysData[dayNum - 1];
+      
+      document.getElementById("currentDayTitle").innerText = d.title;
+      document.getElementById("currentDaySubtitle").innerText = d.focus;
+      
+      // Render source book badge
+      const sourceBadge = document.getElementById("lessonSourceText");
+      if (d && d.source) {
+        sourceBadge.style.display = "inline-flex";
+        sourceBadge.innerHTML = `📚 來源：《${d.source}》`;
+      } else {
+        sourceBadge.style.display = "none";
+      }
+
+      const compBtn = document.getElementById("toggleDayComplete");
+      if (appState.completedDays.includes(dayNum)) {
+        compBtn.innerText = "已通關！(取消標記)";
+        compBtn.style.backgroundColor = "var(--success)";
+        compBtn.style.color = "white";
+      } else {
+        compBtn.innerText = "⚔️ 擊敗今日副本！Level Up!";
+        compBtn.style.backgroundColor = "var(--primary)";
+        compBtn.style.color = "white";
+      }
+      
+      renderStudyTasks(d, dayNum);
+      renderVocabulary(d, dayNum);
+      document.getElementById("lessonContentText").innerHTML = d.lessonHtml;
+      renderSpacedReview(d, dayNum);
+      renderQuiz(d);
+      
+      saveState();
+      
+      // Reset scroll position to top
+      document.querySelector(".workspace").scrollTop = 0;
+    }
+
+    function renderStudyTasks(dayObj, dayNum) {
+      const listEl = document.getElementById("studyList");
+      listEl.innerHTML = "";
+      
+      const checkedIndices = appState.checkboxProgress[dayNum] || [];
+      
+      dayObj.study.forEach((item, index) => {
+        const isChecked = checkedIndices.includes(index);
+        const checkedClass = isChecked ? "checked" : "";
+        
+        const card = document.createElement("div");
+        card.className = "study-card";
+        card.innerHTML = `
+          <div class="checkbox-container">
+            <div class="custom-checkbox ${checkedClass}" onclick="toggleTaskCheckbox(${dayNum}, ${index})"></div>
+          </div>
+          <div class="study-card-body">
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+            <div class="mnemonic-box">
+              <h5>🧠 記憶魔法 Tips</h5>
+              <p>${item.tip}</p>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    // 渲染今日魔法單字卡
+    function renderVocabulary(dayObj, dayNum) {
+      const vocabSectionEl = document.getElementById("vocabSection");
+      const vocabListEl = document.getElementById("vocabList");
+      if (!vocabListEl || !vocabSectionEl) return;
+      
+      vocabListEl.innerHTML = "";
+      if (!dayObj.vocab || dayObj.vocab.length === 0) {
+        vocabSectionEl.style.display = "none";
+        return;
+      }
+      
+      vocabSectionEl.style.display = "block";
+      
+      // 取得此關卡已記住的單字索引
+      const dayMemorized = appState.memorizedVocab && appState.memorizedVocab[dayNum] ? appState.memorizedVocab[dayNum] : [];
+      
+      dayObj.vocab.forEach((v, index) => {
+        const isMemorized = dayMemorized.includes(index);
+        const cardClass = isMemorized ? "vocab-card memorized" : "vocab-card";
+        
+        const card = document.createElement("div");
+        card.className = cardClass;
+        card.onclick = function() {
+          this.classList.toggle("flipped");
+        };
+        
+        const exampleHtml = v.example
+          ? `<div class="vocab-example">📝 ${v.example.en}<br><span class="ex-zh">${v.example.zh}</span></div>`
+          : '';
+        const sourceTag = dayObj.source
+          ? `<span class="vocab-source-tag">📚 ${dayObj.source.split('《')[1] ? '《' + dayObj.source.split('《')[1] : dayObj.source}</span>`
+          : '';
+        
+        card.innerHTML = `
+          <div class="vocab-inner">
+            <div class="vocab-front">
+              <h4>${v.word}</h4>
+              <p style="font-family: monospace; font-size:15px; color: var(--text-muted);">${v.phonetic}</p>
+              ${sourceTag}
+              <span style="font-size: 13px; color: var(--accent); margin-top: 6px; font-weight: 700;">🔑 點擊翻面</span>
+            </div>
+            <div class="vocab-back">
+              <h4>${v.definition}</h4>
+              <p style="font-size: 13px; margin: 2px 0 4px;">${v.tip}</p>
+              ${exampleHtml}
+              <button class="action-btn" style="padding: 4px 12px; font-size: 13px; border-radius: 6px; background-color: var(--primary); color: white;" 
+                onclick="event.stopPropagation(); toggleVocabMemorized(${dayNum}, ${index})">
+                ${isMemorized ? "已記住 ✓" : "記住了 ✓"}
+              </button>
+            </div>
+          </div>
+        `;
+        vocabListEl.appendChild(card);
+      });
+    }
+
+    // 切換單字記住狀態
+    function toggleVocabMemorized(dayNum, index) {
+      if (!appState.memorizedVocab) {
+        appState.memorizedVocab = {};
+      }
+      if (!appState.memorizedVocab[dayNum]) {
+        appState.memorizedVocab[dayNum] = [];
+      }
+      
+      const arr = appState.memorizedVocab[dayNum];
+      const i = arr.indexOf(index);
+      if (i > -1) {
+        arr.splice(i, 1);
+      } else {
+        arr.push(index);
+      }
+      
+      saveState();
+      const d = daysData[dayNum - 1];
+      renderVocabulary(d, dayNum);
+    }
+
+    function toggleTaskCheckbox(dayNum, index) {
+      if (!appState.checkboxProgress[dayNum]) {
+        appState.checkboxProgress[dayNum] = [];
+      }
+      
+      const arr = appState.checkboxProgress[dayNum];
+      const i = arr.indexOf(index);
+      if (i > -1) {
+        arr.splice(i, 1);
+      } else {
+        arr.push(index);
+      }
+      
+      const dayData = daysData[dayNum - 1];
+      if (arr.length === dayData.study.length && !appState.completedDays.includes(dayNum)) {
+        appState.completedDays.push(dayNum);
+        renderDayList();
+        selectDay(dayNum);
+      }
+      
+      saveState();
+      renderStudyTasks(dayData, dayNum);
+    }
+
+    document.getElementById("toggleDayComplete").onclick = function() {
+      const dayNum = appState.currentDay;
+      const idx = appState.completedDays.indexOf(dayNum);
+      if (idx > -1) {
+        appState.completedDays.splice(idx, 1);
+        appState.checkboxProgress[dayNum] = [];
+      } else {
+        appState.completedDays.push(dayNum);
+        const dayData = daysData[dayNum - 1];
+        appState.checkboxProgress[dayNum] = dayData.study.map((_, i) => i);
+      }
+      renderDayList();
+      selectDay(dayNum);
+    };
+
+    function updateProgressUI() {
+      const totalDays = 42;
+      const completedCount = appState.completedDays.length;
+      const percent = Math.round((completedCount / totalDays) * 100);
+      
+      document.getElementById("progressPercent").innerText = `${percent}%`;
+      document.getElementById("progressBarFill").style.width = `${percent}%`;
+      document.getElementById("progressDaysCount").innerText = `${completedCount} / ${totalDays} 關卡已通關`;
+      document.getElementById("streakCount").innerText = `連擊 Streak: ${appState.streak} 天`;
+      
+      // Dynamic Level Badges
+      let lv = "LV 1. 冒險新手 👶";
+      if (completedCount >= 7 && completedCount < 14) lv = "LV 2. 單字見習生 🎒";
+      else if (completedCount >= 14 && completedCount < 21) lv = "LV 3. 文法施法者 ⚡";
+      else if (completedCount >= 21 && completedCount < 28) lv = "LV 4. 遺跡探險家 🗺️";
+      else if (completedCount >= 28 && completedCount < 35) lv = "LV 5. 記憶守護者 🛡️";
+      else if (completedCount >= 35 && completedCount < 42) lv = "LV 6. 語感聖導士 🌟";
+      else if (completedCount === 42) lv = "LV 7. 記憶大魔導士 🧙‍♂️🏆";
+      
+      document.getElementById("userLevelBadge").innerText = lv;
+    }
+
+    // ==========================================================================
+    // TAB NAVIGATION
+    // ==========================================================================
+    function initTabNavigation() {
+      const tabs = document.querySelectorAll(".tab-btn");
+      tabs.forEach(tab => {
+        tab.onclick = function() {
+          tabs.forEach(t => t.classList.remove("active"));
+          this.classList.add("active");
+          
+          document.querySelectorAll(".tab-content").forEach(content => {
+            content.classList.remove("active");
+          });
+          const target = this.getAttribute("data-tab");
+          document.getElementById(`${target}Tab`).classList.add("active");
+          
+          // Reset scroll
+          document.querySelector(".workspace").scrollTop = 0;
+        };
+      });
+    }
+
+    // ==========================================================================
+    // SPACED REVIEW
+    // ==========================================================================
+    let isFlipped = false;
+    
+    function renderSpacedReview(dayObj, dayNum) {
+      const subtitleText = document.getElementById("reviewSubtitleText");
+      
+      let reviewString = "本日記憶召喚清單：";
+      if (dayObj.reviews.length === 1 && dayObj.reviews[0].startsWith("無複習")) {
+        reviewString += "無。今天是第 1 關，請先專注於主線輸入！";
+        document.getElementById("flashcard").style.pointerEvents = "none";
+        document.getElementById("cardQuestionText").innerText = "Day 1 無複習任務";
+        document.getElementById("cardContextText").innerText = "完成今日學習輸入後，即可在右上方通關！";
+        document.getElementById("reviewActionPanel").classList.remove("visible");
+        subtitleText.innerText = reviewString;
+        return;
+      }
+      
+      document.getElementById("flashcard").style.pointerEvents = "auto";
+      document.getElementById("reviewActionPanel").classList.add("visible");
+      
+      isFlipped = false;
+      const card = document.getElementById("flashcard");
+      card.classList.remove("flipped");
+      
+      document.getElementById("cardQuestionText").innerText = `請回想 Quest ${dayNum - 1} 學習的核心概念與魔法畫面`;
+      document.getElementById("cardContextText").innerText = `時空傳送連結：今天為 Quest ${dayNum}，你將同步回想之前已挑戰過的關卡。`;
+      
+      document.getElementById("cardAnswerText").innerText = `點擊下方記錄你是否成功自主提取 (Active Recall)！`;
+      document.getElementById("cardMnemonicText").innerText = `魔法提示：閉上眼睛，走過你的學校定位點，檢視掛鉤圖像是否依然牢固鮮明！`;
+      
+      subtitleText.innerText = `間隔複習傳送陣啟動！大腦防禦遺忘曲線機制已開啟。`;
+    }
+
+    document.getElementById("flashcard").onclick = function() {
+      this.classList.toggle("flipped");
+      isFlipped = !isFlipped;
+    };
+    
+    function handleReviewChoice(passed) {
+      const card = document.getElementById("flashcard");
+      if (passed) {
+        alert("🎉 太棒了！記憶魔法傳送成功，繼續保持！");
+      } else {
+        alert("💡 溫馨提醒：圖像有點模糊。今晚睡前一定要閉上眼，用「更誇張、更好笑」的畫面重新把這個單字掛在教室定位點上喔！");
+      }
+      card.classList.remove("flipped");
+      isFlipped = false;
+    }
+
+    // ==========================================================================
+    // INTERACTIVE QUIZ ENGINE (Multi-Question Support)
+    // ==========================================================================
+    function renderQuiz(dayObj) {
+      if (!dayObj.quizzes || dayObj.quizzes.length === 0) {
+        document.getElementById("quizNumber").innerText = `Quest ${dayObj.day} 關卡 Boss 挑戰`;
+        document.getElementById("quizQuestion").innerText = "本關目前沒有設計挑戰問題。";
+        document.getElementById("quizOptions").innerHTML = "";
+        document.getElementById("quizFeedback").style.display = "none";
+        return;
+      }
+
+      // Ensure currentQuizIndex does not overflow
+      if (currentQuizIndex < 0) currentQuizIndex = 0;
+      if (currentQuizIndex >= dayObj.quizzes.length) currentQuizIndex = dayObj.quizzes.length - 1;
+
+      const q = dayObj.quizzes[currentQuizIndex];
+      
+      document.getElementById("quizNumber").innerText = `Quest ${dayObj.day} 關卡 Boss 挑戰 (第 ${currentQuizIndex + 1} / ${dayObj.quizzes.length} 題)`;
+      document.getElementById("quizQuestion").innerText = q.q;
+      
+      const optionsEl = document.getElementById("quizOptions");
+      optionsEl.innerHTML = "";
+      
+      const feedbackEl = document.getElementById("quizFeedback");
+      feedbackEl.style.display = "none";
+      feedbackEl.className = "quiz-feedback-box";
+      
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option-item";
+        btn.innerText = opt;
+        btn.onclick = () => checkQuizAnswer(index, q.correct, q.explanation);
+        optionsEl.appendChild(btn);
+      });
+
+      // Update quiz navigation buttons
+      const prevBtn = document.getElementById("prevQuizBtn");
+      const nextBtn = document.getElementById("nextQuizBtn");
+
+      if (currentQuizIndex === 0) {
+        prevBtn.innerText = "上一關";
+      } else {
+        prevBtn.innerText = "上一題";
+      }
+
+      if (currentQuizIndex === dayObj.quizzes.length - 1) {
+        nextBtn.innerText = "結束挑戰";
+      } else {
+        nextBtn.innerText = "下一題";
+      }
+    }
+
+    function checkQuizAnswer(selectedIndex, correctIndex, explanation) {
+      const options = document.querySelectorAll(".quiz-option-item");
+      const feedbackEl = document.getElementById("quizFeedback");
+      
+      options.forEach(btn => btn.style.pointerEvents = "none");
+      
+      if (selectedIndex === correctIndex) {
+        options[selectedIndex].classList.add("correct");
+        feedbackEl.className = "quiz-feedback-box correct";
+        feedbackEl.innerHTML = `<strong>🎉 擊中要害！回答正確！</strong><br>${explanation}`;
+      } else {
+        options[selectedIndex].classList.add("wrong");
+        options[correctIndex].classList.add("correct");
+        feedbackEl.className = "quiz-feedback-box wrong";
+        feedbackEl.innerHTML = `<strong>❌ 哎呀！修煉尚淺！</strong><br>正確答案是：<strong>${options[correctIndex].innerText}</strong>。<br>${explanation}`;
+      }
+      feedbackEl.style.display = "block";
+    }
+
+    function changeQuizQuestion(dir) {
+      const d = daysData[appState.currentDay - 1];
+      if (!d || !d.quizzes) return;
+
+      let targetIndex = currentQuizIndex + dir;
+      if (targetIndex >= 0 && targetIndex < d.quizzes.length) {
+        currentQuizIndex = targetIndex;
+        renderQuiz(d);
+      } else if (targetIndex < 0) {
+        // Go to previous day's last question
+        let prevDay = appState.currentDay - 1;
+        if (prevDay >= 1) {
+          const prevD = daysData[prevDay - 1];
+          currentQuizIndex = (prevD.quizzes ? prevD.quizzes.length : 1) - 1;
+          selectDay(prevDay);
+          // Auto click test tab if needed
+          document.getElementById("testTab").click();
+        }
+      } else if (targetIndex >= d.quizzes.length) {
+        // Finished all questions for current day
+        const feedbackEl = document.getElementById("quizFeedback");
+        feedbackEl.className = "quiz-feedback-box correct";
+        feedbackEl.style.display = "block";
+        feedbackEl.innerHTML = `<strong>🎉 恭喜！你已完成今日的所有關卡挑戰！</strong><br>今日主線任務全部通關！點擊上方「⚔️ 擊敗今日副本！Level Up!」標記為已通關。3 秒後將為你開啟下一關副本！`;
+        
+        let nextDay = appState.currentDay + 1;
+        if (nextDay <= 42) {
+          setTimeout(() => {
+            currentQuizIndex = 0;
+            selectDay(nextDay);
+          }, 3000);
+        }
+      }
+    }
+
+    // ==========================================================================
+    // THEME & LIGHTING TOGGLE
+    // ==========================================================================
+    function initThemeToggle() {
+      const btn = document.getElementById("themeToggle");
+      btn.onclick = function() {
+        if (appState.theme === "light") {
+          appState.theme = "dark";
+        } else {
+          appState.theme = "light";
+        }
+        document.documentElement.setAttribute("data-theme", appState.theme);
+        saveState();
+      };
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
